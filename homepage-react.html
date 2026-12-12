@@ -1,0 +1,3325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matchly - Find Your Soulmate | Verified Matrimonial & Matchmaking</title>
+  <meta name="description" content="Matchly connects verified professionals and singles globally. Discover genuine companionship backed by 100% ID verification and AI compatibility.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="homepage.css">
+  <link rel="stylesheet" href="homepage-react.css">
+
+  <!-- React 18, ReactDOM 18 & Babel Standalone -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="logged-out">
+
+  <!-- React Application Root Container -->
+  <div id="react-root"></div>
+
+  <!-- React Application Component Scripts -->
+  <script type="text/babel">
+    const { useState, useEffect, useRef, useMemo, useCallback } = React;
+
+    // Verified Profiles Database for Matchly React Homepage
+    const ALL_PROFILES = [
+      {
+        id: 1,
+        name: "Priya Sharma",
+        gender: "female",
+        age: 26,
+        religion: "hindu",
+        community: "Brahmin",
+        location: "Delhi, India",
+        profession: "Senior Software Engineer",
+        company: "Google India",
+        education: "B.Tech in Computer Science, IIT Delhi",
+        height: "5' 5\"",
+        motherTongue: "Hindi",
+        horoscope: "Virgo (Kanya)",
+        image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80",
+        compatibility: "98%",
+        compatNumber: 98,
+        isOnline: true,
+        verified: true,
+        bio: "Passionate about tech, weekend hiking, and discovering boutique coffee spots. Looking for genuine connection with mutual respect and ambition.",
+        tags: ["Tech & AI", "Hiking", "Specialty Coffee", "Classical Music"],
+        partnerPreference: "Looking for an ambitious, kind-hearted professional who values personal growth and family warmth."
+      },
+      {
+        id: 2,
+        name: "Rahul Verma",
+        gender: "male",
+        age: 29,
+        religion: "hindu",
+        community: "Kshatriya",
+        location: "Mumbai, India",
+        profession: "Creative Marketing Director",
+        company: "Global Brands Media",
+        education: "MBA in Marketing, IIM Ahmedabad",
+        height: "5' 11\"",
+        motherTongue: "Hindi / Marathi",
+        horoscope: "Leo (Simha)",
+        image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80",
+        compatibility: "95%",
+        compatNumber: 95,
+        isOnline: true,
+        verified: true,
+        bio: "Creative mind with a love for indie music, cinema, and photography. Believer in mutual empowerment and celebrating small everyday joys.",
+        tags: ["Marketing", "Music", "Photography", "Fitness"],
+        partnerPreference: "Seeking an independent woman with a joyful, adventurous spirit and thoughtful outlook on life."
+      },
+      {
+        id: 3,
+        name: "Anjali Gupta",
+        gender: "female",
+        age: 25,
+        religion: "hindu",
+        community: "Vaishya",
+        location: "Bangalore, India",
+        profession: "Physician & Clinical Researcher",
+        company: "Manipal Hospital",
+        education: "MBBS, MD Pediatrics, AIIMS",
+        height: "5' 4\"",
+        motherTongue: "Kannada / Hindi",
+        horoscope: "Taurus (Vrishabha)",
+        image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80",
+        compatibility: "96%",
+        compatNumber: 96,
+        isOnline: false,
+        verified: true,
+        bio: "Dedicated healthcare professional who finds peace in classical piano, baking French pastries, and quiet sunset walks by the lake.",
+        tags: ["Healthcare", "Reading", "Baking", "Yoga"],
+        partnerPreference: "Looking for an understanding partner who values empathy, shared laughter, and meaningful conversations."
+      },
+      {
+        id: 4,
+        name: "Vikram Rao",
+        gender: "male",
+        age: 33,
+        religion: "hindu",
+        community: "Reddy",
+        location: "Hyderabad, India",
+        profession: "VP of Private Equity",
+        company: "Apex Capital Partners",
+        education: "B.Tech (BITS Pilani), MS Finance (Columbia)",
+        height: "6' 0\"",
+        motherTongue: "Telugu",
+        horoscope: "Scorpio (Vrischika)",
+        image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+        compatibility: "93%",
+        compatNumber: 93,
+        isOnline: true,
+        verified: true,
+        bio: "Finance professional with an entrepreneurial mindset. Enjoy badminton, road trips, and learning about historic civilizations.",
+        tags: ["Finance", "Sports", "Roadtrips", "Podcasts"],
+        partnerPreference: "Seeking a well-educated, positive, and communicative partner to build an inspiring life together."
+      },
+      {
+        id: 5,
+        name: "Sneha Patel",
+        gender: "female",
+        age: 24,
+        religion: "hindu",
+        community: "Patel",
+        location: "Ahmedabad, India",
+        profession: "Lead UI/UX Product Designer",
+        company: "DesignCraft Studio",
+        education: "B.Des, National Institute of Design (NID)",
+        height: "5' 6\"",
+        motherTongue: "Gujarati",
+        horoscope: "Libra (Tula)",
+        image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+        compatibility: "97%",
+        compatNumber: 97,
+        isOnline: true,
+        verified: true,
+        bio: "Passionate designer who appreciates minimalism, architecture, and road trips. Seeking a kind, curious, and ambitious partner.",
+        tags: ["Design", "Art", "Travel", "Coffee"],
+        partnerPreference: "Someone with emotional maturity, creativity, and a great sense of humour."
+      },
+      {
+        id: 6,
+        name: "Rohit Kumar",
+        gender: "male",
+        age: 30,
+        religion: "hindu",
+        community: "Kayastha",
+        location: "Delhi, India",
+        profession: "Tech Startup Founder",
+        company: "PulseAI Health",
+        education: "Dual Degree B.Tech + M.Tech, IIT Bombay",
+        height: "5' 10\"",
+        motherTongue: "Hindi",
+        horoscope: "Aries (Mesha)",
+        image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+        compatibility: "94%",
+        compatNumber: 94,
+        isOnline: false,
+        verified: true,
+        bio: "Startup founder driven by curiosity and innovation. Enjoys lawn tennis, angel investing, and deep conversations over tea.",
+        tags: ["Startups", "Tennis", "Tech", "Foodie"],
+        partnerPreference: "A warm, progressive partner who loves intellectual curiosity and building a high-trust relationship."
+      },
+      {
+        id: 7,
+        name: "Simran Kaur",
+        gender: "female",
+        age: 27,
+        religion: "sikh",
+        community: "Jat Sikh",
+        location: "Chandigarh, India",
+        profession: "Heritage Architect",
+        company: "Heritage Architecture Studio",
+        education: "M.Arch, CEPT University",
+        height: "5' 7\"",
+        motherTongue: "Punjabi",
+        horoscope: "Gemini (Mithuna)",
+        image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
+        compatibility: "95%",
+        compatNumber: 95,
+        isOnline: true,
+        verified: true,
+        bio: "Balancing heritage preservation and sustainable design. Values family warmth, acoustic sufi music, and poetry.",
+        tags: ["Architecture", "Heritage", "Poetry", "Foodie"],
+        partnerPreference: "Looking for an honest, ambitious partner who respects traditional warmth and modern perspectives."
+      },
+      {
+        id: 8,
+        name: "David D'Souza",
+        gender: "male",
+        age: 31,
+        religion: "christian",
+        community: "Catholic",
+        location: "Mumbai, India",
+        profession: "Cloud Solutions Architect",
+        company: "Amazon Web Services (AWS)",
+        education: "B.E. Information Technology, St. Xavier's",
+        height: "5' 11\"",
+        motherTongue: "English / Konkani",
+        horoscope: "Pisces (Meena)",
+        image: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=800&q=80",
+        compatibility: "92%",
+        compatNumber: 92,
+        isOnline: true,
+        verified: true,
+        bio: "Tech enthusiast who loves guitar, beach sunsets, and coastal culinary adventures. Looking for a genuine soul.",
+        tags: ["Music", "Guitar", "Travel", "Tech"],
+        partnerPreference: "Seeking a sincere, joyful partner with a compassionate heart and love for life's adventures."
+      },
+      {
+        id: 9,
+        name: "Zara Khan",
+        gender: "female",
+        age: 26,
+        religion: "muslim",
+        community: "Sunni",
+        location: "Mumbai, India",
+        profession: "Journalist & Essayist",
+        company: "National Chronicle",
+        education: "Master's in Journalism, Columbia University",
+        height: "5' 5\"",
+        motherTongue: "Urdu / English",
+        horoscope: "Cancer (Karka)",
+        image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80",
+        compatibility: "96%",
+        compatNumber: 96,
+        isOnline: true,
+        verified: true,
+        bio: "Storyteller with a love for literature, independent film festivals, and quiet weekend getaways to the hills.",
+        tags: ["Writing", "Films", "Literature", "Travel"],
+        partnerPreference: "Looking for an educated, progressive, and respectful partner with integrity and depth of character."
+      },
+      {
+        id: 10,
+        name: "Arjun Das",
+        gender: "male",
+        age: 32,
+        religion: "hindu",
+        community: "Bengali Kayastha",
+        location: "Pune, India",
+        profession: "Management Consulting Principal",
+        company: "McKinsey & Company",
+        education: "B.Tech (IIT Kharagpur), MBA (INSEAD)",
+        height: "6' 1\"",
+        motherTongue: "Bengali",
+        horoscope: "Capricorn (Makara)",
+        image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80",
+        compatibility: "94%",
+        compatNumber: 94,
+        isOnline: false,
+        verified: true,
+        bio: "Strategy consultant advising global firms. Marathon runner, culinary explorer, and history aficionado.",
+        tags: ["Strategy", "Running", "History", "Coffee"],
+        partnerPreference: "Looking for a smart, compassionate partner to share laughs, deep conversations, and lifelong dreams."
+      },
+      // 50 NEW PROFILES (Hindu, Muslim, Sikh, Christian across Indian cities)
+      {
+        id: 11,
+        name: "Divya Joshi",
+        gender: "female",
+        age: 27,
+        religion: "hindu",
+        community: "Brahmin",
+        location: "Lucknow, India",
+        profession: "Clinical Psychologist",
+        company: "Fortis Healthcare",
+        education: "M.Phil Clinical Psychology, NIMHANS",
+        height: "5' 5\"",
+        motherTongue: "Hindi",
+        horoscope: "Cancer (Karkata)",
+        image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+        compatibility: "96%",
+        compatNumber: 96,
+        isOnline: true,
+        verified: true,
+        bio: "Warm listener who values emotional intelligence, Kathak classical dance, and vintage book collecting.",
+        tags: ["Psychology", "Kathak", "Reading", "Mental Wellness"],
+        partnerPreference: "Looking for an emotionally mature, kind-hearted partner with progressive outlook and warmth."
+      },
+      {
+        id: 12,
+        name: "Rohan Bhatia",
+        gender: "male",
+        age: 32,
+        religion: "hindu",
+        community: "Punjabi Khatri",
+        location: "Gurgaon, India",
+        profession: "Principal Cloud Architect",
+        company: "Amazon AWS",
+        education: "B.Tech, IIT Roorkee",
+        height: "5' 11\"",
+        motherTongue: "Hindi / Punjabi",
+        horoscope: "Aries (Mesha)",
+        image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80",
+        compatibility: "94%",
+        compatNumber: 94,
+        isOnline: true,
+        verified: true,
+        bio: "Cloud systems architect by day, weekend mountain cyclist and culinary enthusiast. Value ambition and honest communication.",
+        tags: ["Cloud Computing", "Cycling", "Cooking", "Tech"],
+        partnerPreference: "Seeking an ambitious woman with a cheerful spirit and strong sense of family values."
+      },
+      {
+        id: 13,
+        name: "Meera Iyer",
+        gender: "female",
+        age: 26,
+        religion: "hindu",
+        community: "Tamil Brahmin",
+        location: "Chennai, India",
+        profession: "Carnatic Vocalist & Data Scientist",
+        company: "LatentView Analytics",
+        education: "M.Sc Statistics, Madras Christian College",
+        height: "5' 4\"",
+        motherTongue: "Tamil",
+        horoscope: "Pisces (Meena)",
+        image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
+        compatibility: "97%",
+        compatNumber: 97,
+        isOnline: false,
+        verified: true,
+        bio: "Balancing algorithms with the serenity of Carnatic ragas. Passionate about south Indian filter coffee and philosophy.",
+        tags: ["Data Science", "Carnatic Music", "Coffee", "Yoga"],
+        partnerPreference: "Seeking an intellectual, respectful partner who appreciates arts, culture, and mutual growth."
+      },
+      {
+        id: 14,
+        name: "Saurabh Singhania",
+        gender: "male",
+        age: 30,
+        religion: "hindu",
+        community: "Marwari",
+        location: "Kolkata, India",
+        profession: "Chartered Accountant & Partner",
+        company: "Singhania & Co.",
+        education: "FCA, B.Com (Hons), St. Xavier's Kolkata",
+        height: "5' 10\"",
+        motherTongue: "Hindi / Marwari",
+        horoscope: "Gemini (Mithuna)",
+        image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+        compatibility: "95%",
+        compatNumber: 95,
+        isOnline: true,
+        verified: true,
+        bio: "Financial strategist with deep cultural roots. Enjoy squash tournaments, classic Hindi cinema, and family brunches.",
+        tags: ["Finance", "Squash", "Cinema", "Business"],
+        partnerPreference: "Looking for an educated, grounded partner who cherishes traditional family bonds and modern thinking."
+      },
+      {
+        id: 15,
+        name: "Tanvi Kulkarni",
+        gender: "female",
+        age: 28,
+        religion: "hindu",
+        community: "Deshastha Brahmin",
+        location: "Pune, India",
+        profession: "Automotive R&D Lead",
+        company: "Tata Motors Innovation Lab",
+        education: "M.Tech Mechanical, COEP Pune",
+        height: "5' 6\"",
+        motherTongue: "Marathi",
+        horoscope: "Virgo (Kanya)",
+        image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80",
+        compatibility: "93%",
+        compatNumber: 93,
+        isOnline: true,
+        verified: true,
+        bio: "Electric vehicles engineer with a passion for Sahyadri trekking, Marathi theater, and sustainable living.",
+        tags: ["EV Tech", "Trekking", "Theater", "Sustainability"],
+        partnerPreference: "Looking for an open-minded companion who loves weekend getaways and mutual empowerment."
+      },
+      // MUSLIM PROFILES (Male & Female, Diverse Cities)
+      {
+        id: 16,
+        name: "Zara Sheikh",
+        gender: "female",
+        age: 26,
+        religion: "muslim",
+        community: "Sunni Sheikh",
+        location: "Hyderabad, India",
+        profession: "AI Machine Learning Researcher",
+        company: "Microsoft Research",
+        education: "M.Tech AI, IIIT Hyderabad",
+        height: "5' 5\"",
+        motherTongue: "Urdu / English",
+        horoscope: "Libra",
+        image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80",
+        compatibility: "98%",
+        compatNumber: 98,
+        isOnline: true,
+        verified: true,
+        bio: "Passionate about artificial intelligence and ethical algorithms. Fond of Hyderabadi culinary arts, Urdu poetry, and calligraphy.",
+        tags: ["Artificial Intelligence", "Urdu Poetry", "Calligraphy", "Tech"],
+        partnerPreference: "Seeking a practicing, intellectually curious Muslim professional who values respect, family, and shared goals."
+      },
+      {
+        id: 17,
+        name: "Farhan Ahmed",
+        gender: "male",
+        age: 29,
+        religion: "muslim",
+        community: "Sunni Hanafi",
+        location: "Lucknow, India",
+        profession: "Architect & Urban Heritage Planner",
+        company: "Studio Vistara",
+        education: "B.Arch, Jamia Millia Islamia",
+        height: "6' 0\"",
+        motherTongue: "Urdu / Hindi",
+        horoscope: "Leo",
+        image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+        compatibility: "95%",
+        compatNumber: 95,
+        isOnline: true,
+        verified: true,
+        bio: "Restoring historic monuments and creating eco-friendly modern homes. Fond of Awadhi heritage, sufi music, and badminton.",
+        tags: ["Architecture", "Sufism", "Heritage", "Sports"],
+        partnerPreference: "Looking for a graceful, warm-hearted partner with cultural depth and positive outlook on life."
+      },
+      {
+        id: 18,
+        name: "Fatima Khan",
+        gender: "female",
+        age: 25,
+        religion: "muslim",
+        community: "Pathan",
+        location: "Bhopal, India",
+        profession: "Dental Surgeon",
+        company: "City Dental Multispeciality",
+        education: "BDS, Aligarh Muslim University",
+        height: "5' 4\"",
+        motherTongue: "Urdu / Hindi",
+        horoscope: "Taurus",
+        image: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=800&q=80",
+        compatibility: "96%",
+        compatNumber: 96,
+        isOnline: false,
+        verified: true,
+        bio: "Dedicated healthcare professional who loves evening tea by the upper lake, sketching, and volunteering at community health camps.",
+        tags: ["Healthcare", "Art", "Volunteering", "Travel"],
+        partnerPreference: "Looking for an educated, caring companion who values mutual respect, faith, and laughter."
+      },
+      {
+        id: 19,
+        name: "Tariq Aziz",
+        gender: "male",
+        age: 32,
+        religion: "muslim",
+        community: "Syed",
+        location: "Delhi, India",
+        profession: "Senior Investment Banker",
+        company: "Standard Chartered",
+        education: "MBA Finance, FMS Delhi",
+        height: "5' 11\"",
+        motherTongue: "Urdu / English",
+        horoscope: "Scorpio",
+        image: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=800&q=80",
+        compatibility: "94%",
+        compatNumber: 94,
+        isOnline: true,
+        verified: true,
+        bio: "Financial strategist navigating capital markets. Marathon runner, passionate reader of Islamic history, and coffee lover.",
+        tags: ["Investment Banking", "Marathon", "History", "Coffee"],
+        partnerPreference: "Seeking an independent, well-educated woman with a balance of traditional values and modern ambition."
+      },
+      {
+        id: 20,
+        name: "Ayesha Siddiqui",
+        gender: "female",
+        age: 27,
+        religion: "muslim",
+        community: "Siddiqui",
+        location: "Mumbai, India",
+        profession: "Fashion Merchandiser & Brand Director",
+        company: "Vogue India",
+        education: "B.Des, NIFT Mumbai",
+        height: "5' 6\"",
+        motherTongue: "Urdu / English",
+        horoscope: "Gemini",
+        image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80",
+        compatibility: "97%",
+        compatNumber: 97,
+        isOnline: true,
+        verified: true,
+        bio: "Creative mind shaping sustainable modern fashion. Enjoy sea walks at Marine Drive, photography, and Middle Eastern cuisine.",
+        tags: ["Fashion", "Photography", "Travel", "Culinary"],
+        partnerPreference: "Looking for a progressive, kind-hearted gentleman with shared spiritual values and creative flair."
+      },
+      {
+        id: 21,
+        name: "Imran Ali",
+        gender: "male",
+        age: 30,
+        religion: "muslim",
+        community: "Shia",
+        location: "Bangalore, India",
+        profession: "Full Stack Engineering Lead",
+        company: "Flipkart Tech",
+        education: "B.Tech CSE, NIT Trichy",
+        height: "5' 10\"",
+        motherTongue: "Urdu / English",
+        horoscope: "Aquarius",
+        image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80",
+        compatibility: "93%",
+        compatNumber: 93,
+        isOnline: false,
+        verified: true,
+        bio: "Building large scale e-commerce backends. Weekend gamer, cricket enthusiast, and volunteer mentor for underprivileged kids in tech.",
+        tags: ["Software", "Gaming", "Mentorship", "Cricket"],
+        partnerPreference: "Seeking an understanding, cheerful partner with good humor, empathy, and ambition."
+      },
+      {
+        id: 22,
+        name: "Sana Mir",
+        gender: "female",
+        age: 24,
+        religion: "muslim",
+        community: "Sunni",
+        location: "Srinagar, India",
+        profession: "Content Strategist & Travel Writer",
+        company: "Himalayan Geographics",
+        education: "MA Mass Communication, Kashmir University",
+        height: "5' 4\"",
+        motherTongue: "Kashmiri / Urdu",
+        horoscope: "Pisces",
+        image: "https://images.unsplash.com/photo-1534751516642-a171ed273f8a?auto=format&fit=crop&w=800&q=80",
+        compatibility: "96%",
+        compatNumber: 96,
+        isOnline: true,
+        verified: true,
+        bio: "Writing about alpine trails, Kashmiri handicrafts, and mindful travel. Believer in peace, kindness, and morning Kahwa tea.",
+        tags: ["Travel Writing", "Nature", "Photography", "Handicrafts"],
+        partnerPreference: "Looking for a grounded, gentle-spirited partner who loves nature and values deep human connections."
+      },
+      {
+        id: 23,
+        name: "Zaid Mansuri",
+        gender: "male",
+        age: 31,
+        religion: "muslim",
+        community: "Ansari",
+        location: "Ahmedabad, India",
+        profession: "Civil Infrastructure Consultant",
+        company: "Mansuri Projects",
+        education: "B.E. Civil, LD College of Engineering",
+        height: "5' 11\"",
+        motherTongue: "Gujarati / Urdu",
+        horoscope: "Capricorn",
+        image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=800&q=80",
+        compatibility: "94%",
+        compatNumber: 94,
+        isOnline: true,
+        verified: true,
+        bio: "Infrastructure builder dedicated to smart city development. Fond of road trips across Gujarat, table tennis, and reading.",
+        tags: ["Infrastructure", "Sports", "Roadtrips", "Business"],
+        partnerPreference: "Seeking a supportive, family-loving woman who appreciates simplicity and mutual respect."
+      },
+      {
+        id: 24,
+        name: "Zoya Akhtar",
+        gender: "female",
+        age: 28,
+        religion: "muslim",
+        community: "Sunni",
+        location: "Kolkata, India",
+        profession: "Corporate Advocate & Legal Counsel",
+        company: "Lex Chambers",
+        education: "LL.B, WBNUJS Kolkata",
+        height: "5' 5\"",
+        motherTongue: "Bengali / Urdu",
+        horoscope: "Sagittarius",
+        image: "https://images.unsplash.com/photo-1548142813-c348350df52b?auto=format&fit=crop&w=800&q=80",
+        compatibility: "95%",
+        compatNumber: 95,
+        isOnline: false,
+        verified: true,
+        bio: "Corporate legal counsel specializing in intellectual property. Book lover, enthusiast of Kolkata colonial architecture and classical ghazals.",
+        tags: ["Corporate Law", "Literature", "Ghazals", "Architecture"],
+        partnerPreference: "Looking for an educated, progressive Muslim professional who values intellect, faith, and equality."
+      },
+      {
+        id: 25,
+        name: "Bilal Hussain",
+        gender: "male",
+        age: 29,
+        religion: "muslim",
+        community: "Sheikh",
+        location: "Pune, India",
+        profession: "Cybersecurity Defense Architect",
+        company: "Infosys Cyber Hub",
+        education: "B.Tech IT, Pune University",
+        height: "5' 9\"",
+        motherTongue: "Hindi / Urdu",
+        horoscope: "Aries",
+        image: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80",
+        compatibility: "92%",
+        compatNumber: 92,
+        isOnline: true,
+        verified: true,
+        bio: "Protecting digital frontiers against cyber threats. Passionate about motorbiking, weekend football, and home brewing espresso.",
+        tags: ["Cybersecurity", "Motorbiking", "Football", "Espresso"],
+        partnerPreference: "Looking for an honest, optimistic partner with a joyful disposition and warm heart."
+      },
+      {
+        id: 26,
+        name: "Mariam Qureshi",
+        gender: "female",
+        age: 26,
+        religion: "muslim",
+        community: "Qureshi",
+        location: "Jaipur, India",
+        profession: "Interior & Spatial Designer",
+        company: "Pink City Design Collective",
+        education: "B.Arch, CEPT University",
+        height: "5' 5\"",
+        motherTongue: "Hindi / Urdu",
+        horoscope: "Cancer",
+        image: "https://images.unsplash.com/photo-1526080652727-5b77f74eacd2?auto=format&fit=crop&w=800&q=80",
+        compatibility: "95%",
+        compatNumber: 95,
+        isOnline: true,
+        verified: true,
+        bio: "Blending Rajasthani royal aesthetics with modern minimalist interiors. Love baking, pottery workshops, and desert sunsets.",
+        tags: ["Interior Design", "Baking", "Pottery", "Aesthetics"],
+        partnerPreference: "Seeking a kind, cultured, and supportive partner to build a serene and inspiring home together."
+      },
+      {
+        id: 27,
+        name: "Rehan Qureshi",
+        gender: "male",
+        age: 33,
+        religion: "muslim",
+        community: "Sunni",
+        location: "Calicut, India",
+        profession: "Commercial Airline Commander",
+        company: "Air India Express",
+        education: "Commercial Pilot License, IGRUA",
+        height: "6' 0\"",
+        motherTongue: "Malayalam / Urdu",
+        horoscope: "Virgo",
+        image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80",
+        compatibility: "96%",
+        compatNumber: 96,
+        isOnline: false,
+        verified: true,
+        bio: "Navigating international skies for over a decade. Passionate about aviation safety, Malabar cuisine, and coastal trail running.",
+        tags: ["Aviation", "Pilot", "Running", "Travel"],
+        partnerPreference: "Looking for an understanding, loving woman who appreciates the balance of family warmth and flying lifestyle."
+      },
+      {
+        id: 28,
+        name: "Alizeh Ansari",
+        gender: "female",
+        age: 25,
+        religion: "muslim",
+        community: "Ansari",
+        location: "Varanasi, India",
+        profession: "Textile Historian & Boutique Owner",
+        company: "Banaras Heritage Silks",
+        education: "MBA, Banaras Hindu University",
+        height: "5' 4\"",
+        motherTongue: "Hindi / Urdu",
+        horoscope: "Taurus",
+        image: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80",
+        compatibility: "94%",
+        compatNumber: 94,
+        isOnline: true,
+        verified: true,
+        bio: "Empowering handloom silk weavers along the holy Ganga. Passionate about historical textile revival, organic gardening, and books.",
+        tags: ["Textiles", "Social Enterprise", "Gardening", "Culture"],
+        partnerPreference: "Seeking a sincere, grounded partner who respects heritage, faith, and women's aspirations."
+      },
+      {
+        id: 29,
+        name: "Danish Mirza",
+        gender: "male",
+        age: 30,
+        religion: "muslim",
+        community: "Mughal",
+        location: "Agra, India",
+        profession: "Biochemical Research Scientist",
+        company: "Ranbaxy Life Sciences",
+        education: "M.Sc Biochemistry, AMU Aligarh",
+        height: "5' 10\"",
+        motherTongue: "Urdu / Hindi",
+        horoscope: "Scorpio",
+        image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+        compatibility: "93%",
+        compatNumber: 93,
+        isOnline: true,
+        verified: true,
+        bio: "Discovering innovative therapeutic formulations. Passionate about astronomy, classical chess, and historical architecture.",
+        tags: ["Science", "Astronomy", "Chess", "Research"],
+        partnerPreference: "Seeking a compassionate, educated partner with thoughtful worldview and mutual appreciation for learning."
+      },
+      {
+        id: 30,
+        name: "Bushra Parveen",
+        gender: "female",
+        age: 29,
+        religion: "muslim",
+        community: "Sayyid",
+        location: "Chandigarh, India",
+        profession: "Assistant Professor of English",
+        company: "Panjab University",
+        education: "Ph.D English Literature, JNU Delhi",
+        height: "5' 6\"",
+        motherTongue: "Urdu / English",
+        horoscope: "Libra",
+        image: "https://images.unsplash.com/photo-1546961329-78bef0414d7c?auto=format&fit=crop&w=800&q=80",
+        compatibility: "97%",
+        compatNumber: 97,
+        isOnline: true,
+        verified: true,
+        bio: "Academician lecturing on world literature and postcolonial thought. Enjoy quiet evenings, journaling, and culinary experimentation.",
+        tags: ["Academia", "Literature", "Journaling", "Education"],
+        partnerPreference: "Looking for an intellectual, gentle-mannered partner who values education, empathy, and emotional balance."
+      },
+      // SIKH PROFILES (Male & Female, Diverse Cities)
+      {
+        id: 31,
+        name: "Harpreet Kaur",
+        gender: "female",
+        age: 26,
+        religion: "sikh",
+        community: "Jat Sikh",
+        location: "Chandigarh, India",
+        profession: "Senior Data Analytics Lead",
+        company: "KPMG Global",
+        education: "B.Tech CSE, Thapar University",
+        height: "5' 7\"",
+        motherTongue: "Punjabi / English",
+        horoscope: "Leo",
+        image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80",
+        compatibility: "98%",
+        compatNumber: 98,
+        isOnline: true,
+        verified: true,
+        bio: "Passionate about data visualization and business strategy. Active in Gurdwara seva, bhangra fitness, and weekend badminton.",
+        tags: ["Data Analytics", "Bhangra", "Fitness", "Sewa"],
+        partnerPreference: "Looking for a turbaned/Gursikh or clean-shaven Sikh gentleman who is professionally driven and deeply grounded."
+      },
+      {
+        id: 32,
+        name: "Gurdeep Singh",
+        gender: "male",
+        age: 29,
+        religion: "sikh",
+        community: "Jat Sikh (Dhillon)",
+        location: "Amritsar, India",
+        profession: "Agri-Tech Founder & Ex-Googler",
+        company: "HarvestWise Labs",
+        education: "B.Tech, IIT Kharagpur",
+        height: "6' 1\"",
+        motherTongue: "Punjabi",
+        horoscope: "Aries",
+        image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80",
+        compatibility: "96%",
+        compatNumber: 96,
+        isOnline: true,
+        verified: true,
+        bio: "Empowering Punjab farmers with IoT precision agriculture. Turbaned Sikh with a heart for community, horse riding, and guitar.",
+        tags: ["AgriTech", "Entrepreneur", "Horse Riding", "Music"],
+        partnerPreference: "Seeking an educated, warm-hearted Sikh woman who values tradition, innovation, and laughter."
+      },
+      {
+        id: 33,
+        name: "Simran Sandhu",
+        gender: "female",
+        age: 27,
+        religion: "sikh",
+        community: "Jat Sikh (Sandhu)",
+        location: "Ludhiana, India",
+        profession: "Senior Fashion Merchandiser",
+        company: "Monte Carlo Lifestyle",
+        education: "B.Des, NIFT Mohali",
+        height: "5' 6\"",
+        motherTongue: "Punjabi",
+        horoscope: "Taurus",
+        image: "https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?auto=format&fit=crop&w=800&q=80",
+        compatibility: "95%",
+        compatNumber: 95,
+        isOnline: true,
+        verified: true,
+        bio: "Apparel designer with an eye for vibrant patterns and sustainable knits. Enjoy weekend drives, gurbani kirtan, and photography.",
+        tags: ["Fashion", "Photography", "Kirtan", "Travel"],
+        partnerPreference: "Looking for an ambitious, down-to-earth Sikh partner who values family unity and progressive aspirations."
+      },
+      {
+        id: 34,
+        name: "Maninder Gill",
+        gender: "male",
+        age: 31,
+        religion: "sikh",
+        community: "Jat Sikh (Gill)",
+        location: "Mohali, India",
+        profession: "Orthopedic Surgeon",
+        company: "Max Super Speciality Hospital",
+        education: "MS Orthopedics, PGIMER Chandigarh",
+        height: "6' 0\"",
+        motherTongue: "Punjabi",
+        horoscope: "Gemini",
+        image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+        compatibility: "97%",
+        compatNumber: 97,
+        isOnline: false,
+        verified: true,
+        bio: "Orthopedic specialist committed to patient rehabilitation and sports medicine. Love cricket, weekend jogging, and playing harmonium.",
+        tags: ["Surgeon", "Medicine", "Cricket", "Harmonium"],
+        partnerPreference: "Seeking a well-educated, compassionate partner with integrity and positive outlook on life."
+      },
+      {
+        id: 35,
+        name: "Jasleen Dhillon",
+        gender: "female",
+        age: 25,
+        religion: "sikh",
+        community: "Khatri Sikh",
+        location: "Delhi, India",
+        profession: "UX/UI Product Designer",
+        company: "Zomato",
+        education: "B.Des, Delhi Technological University",
+        height: "5' 5\"",
+        motherTongue: "Punjabi / Hindi",
+        horoscope: "Virgo",
+        image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80",
+        compatibility: "96%",
+        compatNumber: 96,
+        isOnline: true,
+        verified: true,
+        bio: "Designing delight into everyday consumer apps. Avid reader, specialty matcha coffee lover, and weekend art gallery explorer.",
+        tags: ["UI/UX", "Design", "Art", "Coffee"],
+        partnerPreference: "Looking for a supportive, modern Sikh partner who believes in partnership of equals and shared dreams."
+      },
+      {
+        id: 36,
+        name: "Jaspreet Bhatia",
+        gender: "male",
+        age: 32,
+        religion: "sikh",
+        community: "Arora Sikh",
+        location: "Jalandhar, India",
+        profession: "International Sports Goods Exporter",
+        company: "Bhatia Overseas Sports",
+        education: "MBA International Business, SPJIMR",
+        height: "5' 11\"",
+        motherTongue: "Punjabi",
+        horoscope: "Scorpio",
+        image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+        compatibility: "93%",
+        compatNumber: 93,
+        isOnline: true,
+        verified: true,
+        bio: "Managing sports exports globally. Passionate field hockey player, traveler across Europe, and lover of home-cooked dal makhani.",
+        tags: ["Export Business", "Hockey", "Travel", "Fitness"],
+        partnerPreference: "Seeking a cheerful, family-oriented woman with a warm personality and love for life."
+      },
+      {
+        id: 37,
+        name: "Navneet Gill",
+        gender: "female",
+        age: 28,
+        religion: "sikh",
+        community: "Jat Sikh",
+        location: "Patiala, India",
+        profession: "Judicial Magistrate / Civil Judge",
+        company: "Punjab Judicial Services",
+        education: "LL.M, RGNUL Patiala",
+        height: "5' 6\"",
+        motherTongue: "Punjabi",
+        horoscope: "Sagittarius",
+        image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80",
+        compatibility: "97%",
+        compatNumber: 97,
+        isOnline: true,
+        verified: true,
+        bio: "Upholding justice with empathy and constitutional values. Enjoy classical Punjabi folklore, horseback riding, and writing poetry.",
+        tags: ["Judiciary", "Law", "Poetry", "Horse Riding"],
+        partnerPreference: "Looking for a dignified, well-educated Sikh professional who respects public service and values mutual growth."
+      },
+      {
+        id: 38,
+        name: "Harjot Randhawa",
+        gender: "male",
+        age: 30,
+        religion: "sikh",
+        community: "Jat Sikh",
+        location: "Bathinda, India",
+        profession: "Renewable Energy Project Manager",
+        company: "Adani Green Energy",
+        education: "B.Tech Electrical, NIT Jalandhar",
+        height: "6' 1\"",
+        motherTongue: "Punjabi",
+        horoscope: "Capricorn",
+        image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80",
+        compatibility: "94%",
+        compatNumber: 94,
+        isOnline: false,
+        verified: true,
+        bio: "Building solar power plants for clean energy transition. Turbaned Sikh with a passion for calisthenics, farming, and folk music.",
+        tags: ["Clean Energy", "Farming", "Calisthenics", "Music"],
+        partnerPreference: "Seeking a kind, cultured Sikh companion who enjoys both simple village warmth and city aspirations."
+      },
+      {
+        id: 39,
+        name: "Amanpreet Sodhi",
+        gender: "female",
+        age: 26,
+        religion: "sikh",
+        community: "Khatri Sikh",
+        location: "Mumbai, India",
+        profession: "Senior Brand Communications Manager",
+        company: "Ogilvy & Mather",
+        education: "MA Communications, St. Xavier's Mumbai",
+        height: "5' 5\"",
+        motherTongue: "Punjabi / English",
+        horoscope: "Cancer",
+        image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+        compatibility: "95%",
+        compatNumber: 95,
+        isOnline: true,
+        verified: true,
+        bio: "Creating compelling narratives for iconic brands. Avid theater goer, weekend runner at Bandstand, and amateur baker.",
+        tags: ["Advertising", "Branding", "Running", "Baking"],
+        partnerPreference: "Looking for an ambitious, witty, and progressive Sikh gentleman who appreciates life's creative side."
+      },
+      {
+        id: 40,
+        name: "Amarjit Virk",
+        gender: "male",
+        age: 33,
+        religion: "sikh",
+        community: "Jat Sikh (Virk)",
+        location: "Gurgaon, India",
+        profession: "VP of FinTech Operations",
+        company: "Paytm Payments Bank",
+        education: "B.Tech (PEC), MBA (ISB Hyderabad)",
+        height: "6' 2\"",
+        motherTongue: "Punjabi",
+        horoscope: "Aquarius",
+        image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=800&q=80",
+        compatibility: "96%",
+        compatNumber: 96,
+        isOnline: true,
+        verified: true,
+        bio: "Scaling fintech payment solutions. Fitness enthusiast, weekend golfer, and proud volunteer at community langars.",
+        tags: ["FinTech", "Golf", "Leadership", "Sewa"],
+        partnerPreference: "Seeking an intelligent, caring woman who is proud of her roots and enthusiastic about building a great future."
+      },
+      {
+        id: 41,
+        name: "Amrita Brar",
+        gender: "female",
+        age: 27,
+        religion: "sikh",
+        community: "Jat Sikh (Brar)",
+        location: "Faridkot, India",
+        profession: "Veterinary Medical Officer",
+        company: "Punjab Animal Husbandry Dept.",
+        education: "B.V.Sc & A.H., GADVASU Ludhiana",
+        height: "5' 6\"",
+        motherTongue: "Punjabi",
+        horoscope: "Pisces",
+        image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
+        compatibility: "93%",
+        compatNumber: 93,
+        isOnline: false,
+        verified: true,
+        bio: "Animal welfare advocate and veterinary doctor. Love caring for rescue pets, countryside horseback rides, and baking.",
+        tags: ["Veterinary", "Animal Welfare", "Horse Riding", "Nature"],
+        partnerPreference: "Looking for a compassionate, kind-hearted gentleman with love for animals and simple pleasures."
+      },
+      {
+        id: 42,
+        name: "Sukhwinder Dhillon",
+        gender: "male",
+        age: 29,
+        religion: "sikh",
+        community: "Jat Sikh",
+        location: "Bangalore, India",
+        profession: "Robotics & Embedded Systems Lead",
+        company: "Bosch India",
+        education: "M.Tech Robotics, IISc Bangalore",
+        height: "5' 11\"",
+        motherTongue: "Punjabi",
+        horoscope: "Libra",
+        image: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80",
+        compatibility: "95%",
+        compatNumber: 95,
+        isOnline: true,
+        verified: true,
+        bio: "Designing autonomous robotic arms for medical surgery. Turbaned Sikh, passionate boulderer, and lover of acoustic guitar.",
+        tags: ["Robotics", "Bouldering", "Guitar", "Innovation"],
+        partnerPreference: "Seeking an educated, warm, and adventurous partner who values growth, kindness, and partnership."
+      },
+      {
+        id: 43,
+        name: "Kirandeep Ahluwalia",
+        gender: "female",
+        age: 29,
+        religion: "sikh",
+        community: "Ahluwalia",
+        location: "Delhi, India",
+        profession: "Senior Investment Strategist",
+        company: "Goldman Sachs",
+        education: "MBA Finance, IIM Calcutta",
+        height: "5' 7\"",
+        motherTongue: "Punjabi / Hindi",
+        horoscope: "Aries",
+        image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80",
+        compatibility: "97%",
+        compatNumber: 97,
+        isOnline: true,
+        verified: true,
+        bio: "Quantitative portfolio strategist. Enjoys tennis matches, exploring world cuisines, and quiet moments of gurbani reflection.",
+        tags: ["Finance", "Tennis", "Global Travel", "Strategy"],
+        partnerPreference: "Looking for an ambitious, intellectually compatible Sikh partner with family values and warm humor."
+      },
+      {
+        id: 44,
+        name: "Balraj Sahni",
+        gender: "male",
+        age: 34,
+        religion: "sikh",
+        community: "Khatri Sikh",
+        location: "Hyderabad, India",
+        profession: "Pharmaceutical Formulation Scientist",
+        company: "Dr. Reddy's Laboratories",
+        education: "Ph.D Pharmacology, NIPER Mohali",
+        height: "6' 0\"",
+        motherTongue: "Punjabi / Hindi",
+        horoscope: "Taurus",
+        image: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=800&q=80",
+        compatibility: "92%",
+        compatNumber: 92,
+        isOnline: false,
+        verified: true,
+        bio: "Researching life-saving oncology medicines. Enthusiastic badminton player, book collector, and lover of classic Hindustani music.",
+        tags: ["Pharma", "Science", "Badminton", "Classical Music"],
+        partnerPreference: "Seeking a well-educated, thoughtful companion with emotional maturity and caring nature."
+      },
+      {
+        id: 45,
+        name: "Manpreet Grewal",
+        gender: "female",
+        age: 25,
+        religion: "sikh",
+        community: "Jat Sikh (Grewal)",
+        location: "Chandigarh, India",
+        profession: "Landscape Architect & Planner",
+        company: "Studio Chandigarh",
+        education: "B.Arch, Chandigarh College of Architecture",
+        height: "5' 6\"",
+        motherTongue: "Punjabi",
+        horoscope: "Gemini",
+        image: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=80",
+        compatibility: "96%",
+        compatNumber: 96,
+        isOnline: true,
+        verified: true,
+        bio: "Designing green urban spaces and sustainable parks. Fond of water-color painting, pottery, and listening to folk music.",
+        tags: ["Architecture", "Painting", "Urban Greenery", "Design"],
+        partnerPreference: "Looking for an honest, enthusiastic partner with an artistic appreciation and grounded lifestyle."
+      },
+      // CHRISTIAN PROFILES (Male & Female, Diverse Cities)
+      {
+        id: 46,
+        name: "Maria D'Souza",
+        gender: "female",
+        age: 27,
+        religion: "christian",
+        community: "Goan Catholic",
+        location: "Goa, India",
+        profession: "Hospitality Executive & Resort Director",
+        company: "Taj Exotica Goa",
+        education: "B.Sc Hospitality, IHM Mumbai",
+        height: "5' 5\"",
+        motherTongue: "Konkani / English",
+        horoscope: "Leo",
+        image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80",
+        compatibility: "97%",
+        compatNumber: 97,
+        isOnline: true,
+        verified: true,
+        bio: "Curating world-class luxury hospitality experiences. Enjoy beach acoustic sunsets, baking Portuguese pastries, and choir singing.",
+        tags: ["Hospitality", "Baking", "Choir", "Goa"],
+        partnerPreference: "Looking for a Roman Catholic gentleman who is kind-hearted, family-loving, and passionate about life."
+      },
+      {
+        id: 47,
+        name: "David Fernandes",
+        gender: "male",
+        age: 30,
+        religion: "christian",
+        community: "Roman Catholic",
+        location: "Mumbai, India",
+        profession: "Sound Engineer & Music Producer",
+        company: "Yash Raj Films Studio",
+        education: "Audio Engineering, KM Music Conservatory",
+        height: "5' 10\"",
+        motherTongue: "English / Konkani",
+        horoscope: "Libra",
+        image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80",
+        compatibility: "95%",
+        compatNumber: 95,
+        isOnline: true,
+        verified: true,
+        bio: "Mixing cinema soundtracks and indie records. Bass guitarist, avid scuba diver, and proud volunteer at St. Michael's Church.",
+        tags: ["Sound Engineering", "Music", "Scuba Diving", "Church Choir"],
+        partnerPreference: "Seeking a cheerful, creative Christian woman with a loving heart and shared faith values."
+      },
+      {
+        id: 48,
+        name: "Rachel Thomas",
+        gender: "female",
+        age: 26,
+        religion: "christian",
+        community: "Syrian Christian (Mar Thoma)",
+        location: "Kochi, India",
+        profession: "Cardiovascular ICU Specialist",
+        company: "Aster Medcity Kochi",
+        education: "MD Internal Medicine, CMC Vellore",
+        height: "5' 6\"",
+        motherTongue: "Malayalam / English",
+        horoscope: "Virgo",
+        image: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80",
+        compatibility: "98%",
+        compatNumber: 98,
+        isOnline: true,
+        verified: true,
+        bio: "Critical care physician dedicated to cardiac healing. Classical violinist, lover of Kerala backwater sunsets, and church volunteer.",
+        tags: ["Medicine", "Violin", "Healthcare", "Faith"],
+        partnerPreference: "Looking for an educated, caring Syrian Christian doctor or professional with shared spiritual values."
+      },
+      {
+        id: 49,
+        name: "Kevin D'Souza",
+        gender: "male",
+        age: 31,
+        religion: "christian",
+        community: "Mangalorean Catholic",
+        location: "Mangalore, India",
+        profession: "Senior Software Consultant",
+        company: "Oracle Financial Services",
+        education: "B.Tech CSE, Manipal Institute of Technology",
+        height: "5' 11\"",
+        motherTongue: "Konkani / English",
+        horoscope: "Scorpio",
+        image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+        compatibility: "94%",
+        compatNumber: 94,
+        isOnline: false,
+        verified: true,
+        bio: "Fintech solutions architect. Love coastal cycling trips, cooking authentic Mangalorean fish curry, and church choir fellowship.",
+        tags: ["Software", "Cycling", "Cooking", "Fellowship"],
+        partnerPreference: "Seeking a well-educated Mangalorean or Roman Catholic woman with a cheerful spirit and family values."
+      },
+      {
+        id: 50,
+        name: "Anita Fernandes",
+        gender: "female",
+        age: 28,
+        religion: "christian",
+        community: "Roman Catholic",
+        location: "Bangalore, India",
+        profession: "Environmental Policy Consultant",
+        company: "UNEP India Office",
+        education: "M.Sc Environmental Science, TERI SAS",
+        height: "5' 5\"",
+        motherTongue: "English / Konkani",
+        horoscope: "Cancer",
+        image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80",
+        compatibility: "96%",
+        compatNumber: 96,
+        isOnline: true,
+        verified: true,
+        bio: "Advocating for climate action and clean rivers. Enjoys gardening, weekend baking workshops, and acoustic worship music.",
+        tags: ["Environment", "Gardening", "Worship", "Sustainability"],
+        partnerPreference: "Looking for an empathetic, socially conscious Christian partner with mutual respect and joy."
+      },
+      {
+        id: 51,
+        name: "Rohan Thomas",
+        gender: "male",
+        age: 29,
+        religion: "christian",
+        community: "Syrian Catholic",
+        location: "Kottayam, India",
+        profession: "Civil Services Officer / Mentor",
+        company: "State Academy of Civil Services",
+        education: "MA Public Administration, Madras Christian College",
+        height: "6' 0\"",
+        motherTongue: "Malayalam / English",
+        horoscope: "Aries",
+        image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+        compatibility: "93%",
+        compatNumber: 93,
+        isOnline: true,
+        verified: true,
+        bio: "Guiding the next generation of civil servants. Passionate about rubber plantation farming, badminton, and parish activities.",
+        tags: ["Public Service", "Farming", "Badminton", "Mentorship"],
+        partnerPreference: "Seeking an educated, grounded Syrian Christian woman who values family warmth and integrity."
+      },
+      {
+        id: 52,
+        name: "Grace Mathew",
+        gender: "female",
+        age: 25,
+        religion: "christian",
+        community: "Orthodox Christian",
+        location: "Trivandrum, India",
+        profession: "Children's Book Author & Editor",
+        company: "Penguin Random House",
+        education: "BA English, Mar Ivanios College",
+        height: "5' 4\"",
+        motherTongue: "Malayalam / English",
+        horoscope: "Taurus",
+        image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80",
+        compatibility: "96%",
+        compatNumber: 96,
+        isOnline: true,
+        verified: true,
+        bio: "Crafting illustrated storybooks for young minds. Passionate about watercolor painting, church choir, and seaside cafes.",
+        tags: ["Publishing", "Writing", "Painting", "Choir"],
+        partnerPreference: "Looking for a caring, God-fearing partner with an imaginative mind and warm heart."
+      },
+      {
+        id: 53,
+        name: "Joshua D'Silva",
+        gender: "male",
+        age: 32,
+        religion: "christian",
+        community: "Goan Catholic",
+        location: "Goa, India",
+        profession: "Marine Conservationist & Diver",
+        company: "Goa Marine Trust",
+        education: "M.Sc Marine Biology, Goa University",
+        height: "6' 1\"",
+        motherTongue: "Konkani / English",
+        horoscope: "Gemini",
+        image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80",
+        compatibility: "95%",
+        compatNumber: 95,
+        isOnline: false,
+        verified: true,
+        bio: "Protecting coral reefs and coastal biodiversity. Certified rescue diver, ukulele player, and enthusiastic home sourdough baker.",
+        tags: ["Marine Biology", "Diving", "Ukulele", "Nature"],
+        partnerPreference: "Seeking an adventurous, kind-hearted Catholic companion who loves the sea and lives joyfully."
+      },
+      {
+        id: 54,
+        name: "Sharon Pinto",
+        gender: "female",
+        age: 28,
+        religion: "christian",
+        community: "Mangalorean Catholic",
+        location: "Mumbai, India",
+        profession: "Pediatric Dentist",
+        company: "Lilavati Hospital",
+        education: "MDS Pedodontics, Nair Hospital",
+        height: "5' 5\"",
+        motherTongue: "Konkani / English",
+        horoscope: "Leo",
+        image: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=800&q=80",
+        compatibility: "97%",
+        compatNumber: 97,
+        isOnline: true,
+        verified: true,
+        bio: "Bringing smiles to little children every day. Enjoy weekend pottery classes, Catholic youth fellowship, and singing.",
+        tags: ["Dentistry", "Fellowship", "Singing", "Pottery"],
+        partnerPreference: "Looking for an honest, ambitious Christian professional with strong family roots and warm humor."
+      },
+      {
+        id: 55,
+        name: "Aaron Joseph",
+        gender: "male",
+        age: 30,
+        religion: "christian",
+        community: "Protestant",
+        location: "Chennai, India",
+        profession: "Senior Product Manager",
+        company: "Freshworks",
+        education: "B.Tech, IIT Madras",
+        height: "5' 10\"",
+        motherTongue: "Tamil / English",
+        horoscope: "Virgo",
+        image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=800&q=80",
+        compatibility: "94%",
+        compatNumber: 94,
+        isOnline: true,
+        verified: true,
+        bio: "Building SaaS products used across the globe. Marathon runner, acoustic guitar player in church band, and filter coffee enthusiast.",
+        tags: ["Product Management", "SaaS", "Guitar", "Marathon"],
+        partnerPreference: "Seeking an educated Christian woman with shared spiritual grounding and an inspiring life vision."
+      },
+      {
+        id: 56,
+        name: "Diana Joseph",
+        gender: "female",
+        age: 27,
+        religion: "christian",
+        community: "Latin Catholic",
+        location: "Kochi, India",
+        profession: "Brand Identity & Graphic Lead",
+        company: "Vanguard Studios",
+        education: "B.F.A Applied Arts, RLV College",
+        height: "5' 4\"",
+        motherTongue: "Malayalam / English",
+        horoscope: "Libra",
+        image: "https://images.unsplash.com/photo-1548142813-c348350df52b?auto=format&fit=crop&w=800&q=80",
+        compatibility: "95%",
+        compatNumber: 95,
+        isOnline: false,
+        verified: true,
+        bio: "Designing brand aesthetics for global sustainable enterprises. Fond of Fort Kochi art cafes, church choir, and film festivals.",
+        tags: ["Graphic Design", "Art", "Films", "Choir"],
+        partnerPreference: "Looking for a gentle, progressive Christian gentleman who loves art, family, and authentic connection."
+      },
+      {
+        id: 57,
+        name: "Michael Correa",
+        gender: "male",
+        age: 33,
+        religion: "christian",
+        community: "East Indian Catholic",
+        location: "Mumbai, India",
+        profession: "Executive Chef & Culinary Director",
+        company: "Bandra Heritage Bistro",
+        education: "Culinary Arts, Le Cordon Bleu",
+        height: "5' 11\"",
+        motherTongue: "English / Marathi",
+        horoscope: "Scorpio",
+        image: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80",
+        compatibility: "93%",
+        compatNumber: 93,
+        isOnline: true,
+        verified: true,
+        bio: "Celebrating authentic East Indian and Mediterranean gastronomy. Passionate football fan, dog lover, and church volunteer.",
+        tags: ["Culinary Arts", "Chef", "Football", "Hospitality"],
+        partnerPreference: "Seeking an affectionate, fun-loving Catholic woman who appreciates good food and family gatherings."
+      },
+      {
+        id: 58,
+        name: "Christine Lobo",
+        gender: "female",
+        age: 26,
+        religion: "christian",
+        community: "Roman Catholic",
+        location: "Delhi, India",
+        profession: "Diplomatic Cultural Affairs Officer",
+        company: "Embassy of Portugal",
+        education: "MA International Relations, JNU Delhi",
+        height: "5' 6\"",
+        motherTongue: "English / Konkani",
+        horoscope: "Sagittarius",
+        image: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80",
+        compatibility: "97%",
+        compatNumber: 97,
+        isOnline: true,
+        verified: true,
+        bio: "Fostering cultural dialogue between nations. Love classical western music, heritage walks in Old Delhi, and tennis.",
+        tags: ["Diplomacy", "International Relations", "Tennis", "Culture"],
+        partnerPreference: "Looking for an intellectually engaging, empathetic Christian partner with global outlook and strong integrity."
+      },
+      {
+        id: 59,
+        name: "Noel Varghese",
+        gender: "male",
+        age: 31,
+        religion: "christian",
+        community: "Jacobite Christian",
+        location: "Bangalore, India",
+        profession: "DevOps & Cloud Infrastructure Director",
+        company: "Swiggy Tech",
+        education: "B.Tech IT, Cochin University (CUSAT)",
+        height: "6' 0\"",
+        motherTongue: "Malayalam / English",
+        horoscope: "Capricorn",
+        image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80",
+        compatibility: "96%",
+        compatNumber: 96,
+        isOnline: true,
+        verified: true,
+        bio: "Architecting cloud uptime for millions of daily orders. Avid trekker in Western Ghats, church choir bass singer, and tech mentor.",
+        tags: ["DevOps", "Cloud", "Trekking", "Church Choir"],
+        partnerPreference: "Seeking an educated, warm Syrian Christian woman with shared spiritual grounding and loving nature."
+      },
+      {
+        id: 60,
+        name: "Jessica D'Cruz",
+        gender: "female",
+        age: 29,
+        religion: "christian",
+        community: "Anglo-Indian",
+        location: "Kolkata, India",
+        profession: "Senior Flight Safety Inspector",
+        company: "Directorate General of Civil Aviation",
+        education: "B.Tech Aeronautical, IIEST Shibpur",
+        height: "5' 7\"",
+        motherTongue: "English",
+        horoscope: "Aquarius",
+        image: "https://images.unsplash.com/photo-1546961329-78bef0414d7c?auto=format&fit=crop&w=800&q=80",
+        compatibility: "96%",
+        compatNumber: 96,
+        isOnline: true,
+        verified: true,
+        bio: "Ensuring commercial aviation standards. Passionate jazz pianist, animal rescuer, and enthusiastic baker of plum cakes.",
+        tags: ["Aviation", "Piano", "Jazz", "Animal Welfare"],
+        partnerPreference: "Looking for a sincere, caring Christian gentleman with a great sense of humor and respect for individuality."
+      }
+    ];
+
+    // Celebrated Real Success Stories
+    const SUCCESS_STORIES = [
+      {
+        id: 1,
+        names: "Rohan & Sneha",
+        city: "Mumbai & Delhi",
+        wedding: "Married in December 2025",
+        daysToMatch: "38 Days on Matchly",
+        quote: "We matched on Matchly in March, and by our third virtual coffee date we both knew we found our life partner. The compatibility matching was 98%—and it was truly spot on!",
+        avatar: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=400&q=80",
+        ring: "💍"
+      },
+      {
+        id: 2,
+        names: "Aditya & Meera",
+        city: "Bangalore",
+        wedding: "Engaged in August 2025",
+        daysToMatch: "14 Days on Matchly",
+        quote: "Both of us were skeptical about matrimonial apps, but Matchly's verified profiles and privacy shield gave us immediate peace of mind. Truly a game changer.",
+        avatar: "https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?auto=format&fit=crop&w=400&q=80",
+        ring: "✨"
+      },
+      {
+        id: 3,
+        names: "Kabir & Tanya",
+        city: "Chandigarh & London",
+        wedding: "Married in February 2026",
+        daysToMatch: "45 Days on Matchly",
+        quote: "Our values and family traditions aligned seamlessly. We are immensely grateful to Matchly for bringing us together across cities and continents!",
+        avatar: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=80",
+        ring: "💖"
+      }
+    ];
+
+    // Interactive Platform Features
+    const FEATURES_DATA = [
+      {
+        id: 'verified',
+        title: '100% Verified Profiles',
+        icon: '🛡️',
+        badge: 'Bank-Grade KYC',
+        desc: 'Every member goes through government ID and photo verification to guarantee authenticity, safety, and complete peace of mind. Zero bots and zero spam.',
+        points: ['Government Photo ID Verification', 'Live Selfie & Face Liveness Match', 'Manual Trust Team Audit', 'Verified Blue Checkmark'],
+        img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'ai_match',
+        title: 'Smart AI Compatibility Engine',
+        icon: '🎯',
+        badge: 'Proprietary Algorithm',
+        desc: 'Our proprietary algorithm evaluates core values, lifestyle preferences, family outlook, and astrology to propose highest-affinity soulmates in real time.',
+        points: ['40+ Dimensional Alignment', 'Values & Emotional Synergy', 'Horoscope & Kundali Insights', 'Realtime Compatibility Score'],
+        img: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'privacy',
+        title: 'Military-Grade Privacy Shield',
+        icon: '🔒',
+        badge: 'Stealth Mode',
+        desc: 'Take complete control over who views your contact details and photos. Connect via safe, 256-bit encrypted in-app messaging without revealing phone numbers.',
+        points: ['Photo Blur & Selective Access', 'Secure Encrypted In-App Chat', 'Hide from Relatives & Contacts', '256-Bit SSL Data Security'],
+        img: 'https://images.unsplash.com/photo-1516726817505-f5ed825624d8?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'mixers',
+        title: 'Curated Singles Mixers',
+        icon: '🥂',
+        badge: 'Exclusive Events',
+        desc: 'Join weekly private virtual meetups and exclusive city lounge mixers designed for verified singles to interact in a comfortable, relaxed atmosphere.',
+        points: ['Weekly Virtual Speed-Dating', 'Curated Tier-1 City Mixers', 'Facilitated Conversations', 'High Mutual Match Rates'],
+        img: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=80'
+      }
+    ];
+
+    // FAQ Data
+    const FAQS = [
+      {
+        q: "How does Matchly guarantee verified profiles?",
+        a: "We implement a strict 2-step verification process combining AI facial recognition against submitted official government photo IDs and manual screening by our compliance trust team."
+      },
+      {
+        q: "Is Matchly free to join and search?",
+        a: "Yes! Creating your profile, setting preferences, and browsing curated matches is completely free. You can also send standard interests and preview compatibility scores at zero cost."
+      },
+      {
+        q: "Can I keep my profile private from colleagues or relatives?",
+        a: "Absolutely. With our Privacy Shield, you can hide your profile from search engines, blur your photos, and only reveal your contact details to approved mutual connections."
+      },
+      {
+        q: "How does Matchly's matchmaking algorithm work?",
+        a: "Our algorithm evaluates verified profiles, lifestyle preferences, mutual interests, and core life values to recommend highly compatible life partners."
+      },
+      {
+        q: "How does Matchly compare to traditional matrimonial websites?",
+        a: "Traditional matrimonial sites focus on outdated filters and unverified biodatas. Matchly focuses on authentic identity verification, modern privacy controls, and deep emotional compatibility."
+      }
+    ];
+
+    // Curated Images Array for Matchly Moments & Lifestyle Gallery
+    const CURATED_GALLERY_IMAGES = [
+      {
+        id: 'moment-1',
+        src: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Happy engaged couple walking outdoors at sunset',
+        title: 'First Coffee to Forever',
+        location: 'Mumbai, India',
+        tag: 'Couple Moment',
+        description: 'Verified members meeting in real life after matching on shared values, career ambitions, and weekend hobbies.'
+      },
+      {
+        id: 'moment-2',
+        src: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Smiling Indian wedding couple in traditional attire',
+        title: 'Celebrated Matchly Wedding',
+        location: 'New Delhi, India',
+        tag: 'Real Marriage',
+        description: 'Over 50,000+ couples have celebrated meaningful lifelong commitments built on verified trust.'
+      },
+      {
+        id: 'moment-3',
+        src: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Warm evening singles mixer gathering',
+        title: 'Curated City Mixers',
+        location: 'Bangalore, India',
+        tag: 'Member Event',
+        description: 'Exclusive weekend lounges and moderated coffee socials for ID-verified Matchly professionals.'
+      },
+      {
+        id: 'moment-4',
+        src: 'https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Confident verified Matchly member portrait',
+        title: '100% ID-Verified Profiles',
+        location: 'Hyderabad, India',
+        tag: 'Verified Member',
+        description: 'Every single profile undergoes live selfie liveness and government ID screening for complete safety.'
+      },
+      {
+        id: 'moment-5',
+        src: 'https://images.unsplash.com/photo-1516726817505-f5ed825624d8?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Couple enjoying a quiet sunset walk together',
+        title: 'Meaningful Conversations',
+        location: 'Chandigarh, India',
+        tag: 'Compatibility',
+        description: 'Private encrypted chat lets you connect deeply at your own pace before sharing personal contact details.'
+      },
+      {
+        id: 'moment-6',
+        src: 'https://images.unsplash.com/photo-1529634597503-139d3726fed5?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Couple holding hands during golden hour',
+        title: 'Built on Mutual Respect',
+        location: 'Pune, India',
+        tag: 'Forever Story',
+        description: 'Compatibility insights combine lifestyle alignment, family values, and personal goals.'
+      }
+    ];
+
+    // Helper: Build an array of images for any profile's Quick View gallery
+    const PROFILE_LIFESTYLE_EXTRAS = [
+      'https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=700&q=80'
+    ];
+
+    function getProfileImagesArray(profile) {
+      if (!profile) return [];
+      if (Array.isArray(profile.images) && profile.images.length > 0) {
+        return profile.images;
+      }
+      const idx = (profile.id || 1) % PROFILE_LIFESTYLE_EXTRAS.length;
+      const nextIdx = (idx + 1) % PROFILE_LIFESTYLE_EXTRAS.length;
+      return [
+        profile.image,
+        PROFILE_LIFESTYLE_EXTRAS[idx],
+        PROFILE_LIFESTYLE_EXTRAS[nextIdx]
+      ];
+    }
+
+    // Promise Helpers: Async loading & connection actions
+    function fetchFeaturedMatchesPromise(profiles, delayMs = 450) {
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          if (!Array.isArray(profiles) || profiles.length === 0) {
+            reject(new Error('Unable to load verified matches right now.'));
+            return;
+          }
+          resolve(profiles);
+        }, delayMs);
+      });
+    }
+
+    function fetchGalleryImagesPromise(images, delayMs = 300) {
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          resolve(Array.isArray(images) ? images : []);
+        }, delayMs);
+      });
+    }
+
+    function sendInterestPromise(profileId, name) {
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          resolve({ ok: true, id: profileId, name });
+        }, 350);
+      });
+    }
+
+    // --- MAIN REACT HOMEPAGE APPLICATION COMPONENT ---
+    function App() {
+      // Refs for DOM focus, smooth scrolling, and non-rendering timer storage
+      const matchesSectionRef = useRef(null);
+      const authEmailInputRef = useRef(null);
+      const newsletterInputRef = useRef(null);
+      const galleryTimerRef = useRef(null);
+      // Theme State (Dark / Light)
+      const [theme, setTheme] = useState(() => {
+        try {
+          return localStorage.getItem('matchly_theme') || 'light';
+        } catch {
+          return 'light';
+        }
+      });
+
+      // User Auth State
+      const [currentUser, setCurrentUser] = useState(() => {
+        try {
+          const stored = localStorage.getItem('matchly_current_user');
+          return stored ? JSON.parse(stored) : null;
+        } catch {
+          return null;
+        }
+      });
+
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+      // Hero Filter State
+      const [lookingFor, setLookingFor] = useState('all');
+      const [minAge, setMinAge] = useState(18);
+      const [maxAge, setMaxAge] = useState(50);
+      const [searchReligion, setSearchReligion] = useState('all');
+      const [searchCity, setSearchCity] = useState('');
+      const [quickCategory, setQuickCategory] = useState('all');
+
+      // Likes & Connections
+      const [likedProfiles, setLikedProfiles] = useState(() => {
+        try {
+          const stored = localStorage.getItem('matchly_favorites');
+          return stored ? JSON.parse(stored) : {};
+        } catch {
+          return {};
+        }
+      });
+
+      const [connectedProfiles, setConnectedProfiles] = useState(() => {
+        try {
+          const stored = localStorage.getItem('matchly_interests');
+          return stored ? JSON.parse(stored) : {};
+        } catch {
+          return {};
+        }
+      });
+
+      // Modals State
+      const [selectedModalProfile, setSelectedModalProfile] = useState(null);
+      const [authModal, setAuthModal] = useState({ isOpen: false, mode: 'login', notice: '' });
+      const [pendingRedirect, setPendingRedirect] = useState(null);
+      const [authEmail, setAuthEmail] = useState('');
+      const [authPass, setAuthPass] = useState('');
+      const [authName, setAuthName] = useState('');
+      const [authGender, setAuthGender] = useState('female');
+      const [authCity, setAuthCity] = useState('');
+      const [authError, setAuthError] = useState('');
+
+      // Bridge globally so any part of Matchly can trigger the homepage auth pop-up
+      useEffect(() => {
+        window.Matchly = window.Matchly || {};
+        window.Matchly.openAuthModal = (targetUrl, mode = 'login', notice = '') => {
+          if (targetUrl) {
+            try { sessionStorage.setItem('matchly_redirect_after_auth', targetUrl); } catch (e) {}
+            setPendingRedirect(targetUrl);
+          }
+          setAuthError('');
+          setAuthModal({
+            isOpen: true,
+            mode: mode,
+            notice: notice || '🔒 Please log in or sign up to continue.'
+          });
+        };
+        return () => {
+          if (window.Matchly) {
+            delete window.Matchly.openAuthModal;
+          }
+        };
+      }, []);
+
+      // Interactive Feature Tab
+      const [activeFeature, setActiveFeature] = useState(0);
+
+      // Async Promise-Loaded Featured Matches & Image Array Gallery State
+      const [featuredMatches, setFeaturedMatches] = useState([]);
+      const [isLoadingMatches, setIsLoadingMatches] = useState(true);
+      const [matchesError, setMatchesError] = useState('');
+      const [galleryImages, setGalleryImages] = useState([]);
+      const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
+      const [isGalleryPaused, setIsGalleryPaused] = useState(false);
+      const [modalPhotoIndex, setModalPhotoIndex] = useState(0);
+      const [pendingConnectIds, setPendingConnectIds] = useState({});
+
+      // Success Story Carousel Index & Autoplay
+      const [storyIndex, setStoryIndex] = useState(0);
+      const [carouselPaused, setCarouselPaused] = useState(false);
+
+      // Open FAQ Accordion Index
+      const [openFaq, setOpenFaq] = useState(0);
+
+      // Newsletter State
+      const [newsletterEmail, setNewsletterEmail] = useState('');
+      const [newsletterSubmitted, setNewsletterSubmitted] = useState(false);
+
+      // Toast Notifications Stack
+      const [toasts, setToasts] = useState([]);
+
+      const showToast = useCallback((message, type = 'info', duration = 3500) => {
+        const id = Date.now() + Math.random();
+        setToasts(prev => [...prev, { id, message, type }]);
+        setTimeout(() => {
+          setToasts(prev => prev.filter(t => t.id !== id));
+        }, duration);
+      }, []);
+
+      const dismissToast = useCallback((id) => {
+        setToasts(prev => prev.filter(t => t.id !== id));
+      }, []);
+
+      // Synchronize theme with body
+      useEffect(() => {
+        if (theme === 'dark') {
+          document.body.classList.add('dark-theme');
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.body.classList.remove('dark-theme');
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+        try {
+          localStorage.setItem('matchly_theme', theme);
+        } catch (e) {
+          console.error(e);
+        }
+      }, [theme]);
+
+      const toggleTheme = () => {
+        const next = theme === 'dark' ? 'light' : 'dark';
+        setTheme(next);
+        showToast(`Switched to ${next === 'dark' ? 'Romantic Night' : 'Radiant Sunset'} theme ✨`, 'info', 2000);
+      };
+
+      // Autoplay story carousel every 6s unless paused
+      useEffect(() => {
+        if (carouselPaused) return;
+        const timer = setInterval(() => {
+          setStoryIndex(prev => (prev + 1) % SUCCESS_STORIES.length);
+        }, 6000);
+        return () => clearInterval(timer);
+      }, [carouselPaused]);
+
+      // Load featured matches and gallery image array via Promises on mount
+      const loadHomepageData = useCallback(() => {
+        setIsLoadingMatches(true);
+        setMatchesError('');
+        return Promise.all([
+          fetchFeaturedMatchesPromise(ALL_PROFILES.slice(0, 6), 450),
+          fetchGalleryImagesPromise(CURATED_GALLERY_IMAGES, 300)
+        ]);
+      }, []);
+
+      useEffect(() => {
+        let isMounted = true;
+        loadHomepageData()
+          .then(([matches, images]) => {
+            if (!isMounted) return;
+            setFeaturedMatches(matches);
+            setGalleryImages(images);
+          })
+          .catch((err) => {
+            if (!isMounted) return;
+            setMatchesError(err && err.message ? err.message : 'Failed to load matches.');
+          })
+          .finally(() => {
+            if (isMounted) setIsLoadingMatches(false);
+          });
+        return () => {
+          isMounted = false;
+        };
+      }, [loadHomepageData]);
+
+      // Auto-focus email field via useRef when Auth Modal opens
+      useEffect(() => {
+        if (authModal.isOpen) {
+          const focusTimer = setTimeout(() => {
+            if (authEmailInputRef.current) {
+              authEmailInputRef.current.focus();
+            }
+          }, 80);
+          return () => clearTimeout(focusTimer);
+        }
+      }, [authModal.isOpen, authModal.mode]);
+
+      // Reset modal gallery image index whenever selected profile changes
+      useEffect(() => {
+        setModalPhotoIndex(0);
+      }, [selectedModalProfile]);
+
+      // Auto-rotate Curated Image Array Gallery using useRef timer handle
+      useEffect(() => {
+        if (isGalleryPaused || galleryImages.length === 0) return;
+        galleryTimerRef.current = setInterval(() => {
+          setActiveGalleryIndex(prev => (prev + 1) % galleryImages.length);
+        }, 5000);
+        return () => {
+          if (galleryTimerRef.current) {
+            clearInterval(galleryTimerRef.current);
+          }
+        };
+      }, [isGalleryPaused, galleryImages.length]);
+
+      // Close active modals on Escape key
+      useEffect(() => {
+        const handleKeyDown = (e) => {
+          if (e.key === 'Escape') {
+            setSelectedModalProfile(null);
+            setAuthModal(prev => (prev.isOpen ? { ...prev, isOpen: false } : prev));
+          }
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+      }, []);
+
+      // Logout handler
+      const handleLogout = () => {
+        try {
+          localStorage.removeItem('matchly_current_user');
+          localStorage.removeItem('matchly_subscription_plan');
+        } catch (e) {
+          console.error(e);
+        }
+        setCurrentUser(null);
+        document.body.classList.remove('logged-in');
+        document.body.classList.add('logged-out');
+        showToast('You have been logged out.', 'info');
+      };
+
+      // Login / Sign Up Submit
+      const handleAuthSubmit = (e) => {
+        e.preventDefault();
+        setAuthError('');
+
+        if (authModal.mode === 'login') {
+          if (!authEmail || !authPass) {
+            setAuthError('Please enter your email and password.');
+            return;
+          }
+
+          let users = [];
+          try {
+            if (window.Matchly && window.Matchly.Auth && typeof window.Matchly.Auth.getRegisteredUsers === 'function') {
+              users = window.Matchly.Auth.getRegisteredUsers();
+            } else {
+              const stored = localStorage.getItem('matchly_registered_users');
+              if (stored) users = JSON.parse(stored);
+            }
+          } catch (err) {}
+
+          const emailVal = authEmail.trim().toLowerCase();
+          const matchedUser = (users || []).find(u => 
+            (u.email && u.email.toLowerCase().trim() === emailVal) ||
+            (u.id && String(u.id).toLowerCase().trim() === emailVal)
+          );
+
+          // Verify password if user exists
+          if (matchedUser && matchedUser.password && matchedUser.password !== authPass.trim()) {
+            setAuthError('Incorrect password. Please try again (Demo password: Password@2026).');
+            return;
+          }
+
+          const userSession = matchedUser || {
+            id: Date.now(),
+            name: authEmail.split('@')[0],
+            email: authEmail.trim(),
+            avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80',
+            verified: true,
+            subscription: 'Basic'
+          };
+
+          if (window.Matchly && window.Matchly.Auth && typeof window.Matchly.Auth.setUser === 'function') {
+            window.Matchly.Auth.setUser(userSession);
+          } else {
+            try {
+              localStorage.setItem('matchly_current_user', JSON.stringify(userSession));
+              localStorage.setItem('matchly_subscription_plan', userSession.subscription || 'Basic');
+            } catch (err) {}
+          }
+
+          setCurrentUser(userSession);
+          document.body.classList.remove('logged-out');
+          document.body.classList.add('logged-in');
+          setAuthModal({ isOpen: false, mode: 'login', notice: '' });
+          showToast(`Welcome back, ${userSession.name}! 💖`, 'success');
+
+          // If there was a pending page/profile access before login, navigate to it cleanly
+          const target = pendingRedirect || (function() {
+            try { return sessionStorage.getItem('matchly_redirect_after_auth'); } catch (e) { return null; }
+          })();
+          if (target) {
+            try { sessionStorage.removeItem('matchly_redirect_after_auth'); } catch (err) {}
+            setTimeout(() => { window.location.href = target; }, 400);
+          }
+        } else {
+          // Register
+          if (!authName || !authEmail || !authPass) {
+            setAuthError('Please complete all required fields.');
+            return;
+          }
+          const minLength = authPass.length >= 8;
+          const hasLower = /[a-z]/.test(authPass);
+          const hasUpper = /[A-Z]/.test(authPass);
+          const hasSpecial = /[^A-Za-z0-9\s]/.test(authPass);
+
+          if (!minLength || !hasLower || !hasUpper || !hasSpecial) {
+            const missing = [];
+            if (!minLength) missing.push('at least 8 characters long');
+            if (!hasLower) missing.push('at least 1 lowercase letter (a-z)');
+            if (!hasUpper) missing.push('at least 1 uppercase letter (A-Z)');
+            if (!hasSpecial) missing.push('at least 1 special character (!@#$%^&*)');
+            setAuthError(`Password is not strong enough. It must have: ${missing.join(', ')}.`);
+            return;
+          }
+
+          const newUser = {
+            id: 'M' + Math.floor(100000 + Math.random() * 900000),
+            name: authName.trim(),
+            email: authEmail.trim(),
+            gender: authGender,
+            password: authPass.trim(),
+            city: authCity.trim() || 'Mumbai, India',
+            avatar: authGender === 'male'
+              ? 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80'
+              : 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80',
+            verified: true,
+            subscription: 'Basic'
+          };
+
+          try {
+            let users = [];
+            if (window.Matchly && window.Matchly.Auth && typeof window.Matchly.Auth.getRegisteredUsers === 'function') {
+              users = window.Matchly.Auth.getRegisteredUsers();
+            } else {
+              const stored = localStorage.getItem('matchly_registered_users');
+              if (stored) users = JSON.parse(stored);
+            }
+            users.push(newUser);
+            if (window.Matchly && window.Matchly.Auth && typeof window.Matchly.Auth.saveRegisteredUsers === 'function') {
+              window.Matchly.Auth.saveRegisteredUsers(users);
+              window.Matchly.Auth.setUser(newUser);
+            } else {
+              localStorage.setItem('matchly_registered_users', JSON.stringify(users));
+              localStorage.setItem('matchly_current_user', JSON.stringify(newUser));
+              localStorage.setItem('matchly_subscription_plan', 'Basic');
+            }
+          } catch (err) {}
+
+          setCurrentUser(newUser);
+          document.body.classList.remove('logged-out');
+          document.body.classList.add('logged-in');
+          setAuthModal({ isOpen: false, mode: 'login', notice: '' });
+          showToast(`Account created! Welcome to Matchly, ${newUser.name}! 🎉`, 'success');
+
+          // If there was a pending page/profile access before registration, navigate to it cleanly
+          const target = pendingRedirect || (function() {
+            try { return sessionStorage.getItem('matchly_redirect_after_auth'); } catch (e) { return null; }
+          })();
+          if (target) {
+            try { sessionStorage.removeItem('matchly_redirect_after_auth'); } catch (err) {}
+            setTimeout(() => { window.location.href = target; }, 400);
+          }
+        }
+      };
+
+      // Handler for any "Find Matches" button click:
+      // If user is not logged in or signed up, open the in-page Login / Sign Up pop-up modal!
+      const handleFindMatchesClick = (e) => {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        setMobileMenuOpen(false);
+        if (!currentUser) {
+          try {
+            sessionStorage.setItem('matchly_redirect_after_auth', 'search.html');
+          } catch (err) {}
+          setPendingRedirect('search.html');
+          setAuthError('');
+          setAuthModal({
+            isOpen: true,
+            mode: 'login',
+            notice: '💖 Please log in or sign up to find matches and explore verified members.'
+          });
+          return;
+        } else {
+          window.location.href = 'search.html';
+        }
+      };
+
+      // Live Profiles Filtering
+      const filteredProfiles = useMemo(() => {
+        return ALL_PROFILES.filter(profile => {
+          // Gender
+          if (lookingFor !== 'all' && profile.gender !== lookingFor) return false;
+
+          // Age
+          const min = parseInt(minAge, 10) || 18;
+          const max = parseInt(maxAge, 10) || 99;
+          if (profile.age < min || profile.age > max) return false;
+
+          // Religion
+          if (searchReligion !== 'all' && profile.religion !== searchReligion.toLowerCase()) return false;
+
+          // Location
+          if (searchCity && !profile.location.toLowerCase().includes(searchCity.trim().toLowerCase())) return false;
+
+          // Quick Category
+          if (quickCategory === 'high_compat' && profile.compatNumber < 95) return false;
+          if (quickCategory === 'online' && !profile.isOnline) return false;
+          if (quickCategory === 'metro') {
+            const metros = ['delhi', 'mumbai', 'bangalore', 'hyderabad'];
+            if (!metros.some(m => profile.location.toLowerCase().includes(m))) return false;
+          }
+          if (quickCategory === 'tech') {
+            const isTech = profile.profession.toLowerCase().includes('software') ||
+                           profile.profession.toLowerCase().includes('engineer') ||
+                           profile.profession.toLowerCase().includes('tech') ||
+                           profile.profession.toLowerCase().includes('consultant');
+            if (!isTech) return false;
+          }
+
+          return true;
+        });
+      }, [lookingFor, minAge, maxAge, searchReligion, searchCity, quickCategory]);
+
+      const resetFilters = () => {
+        setLookingFor('all');
+        setMinAge(18);
+        setMaxAge(50);
+        setSearchReligion('all');
+        setSearchCity('');
+        setQuickCategory('all');
+        showToast('All search filters reset.', 'info');
+      };
+
+      const handleHeroSearch = (e) => {
+        e.preventDefault();
+        if (!currentUser) {
+          try {
+            sessionStorage.setItem('matchly_redirect_after_auth', 'search.html');
+          } catch (err) {}
+          setPendingRedirect('search.html');
+          setAuthError('');
+          setAuthModal({
+            isOpen: true,
+            mode: 'login',
+            notice: '💖 Please log in or sign up to find matches and explore verified members.'
+          });
+          return;
+        }
+        if (matchesSectionRef.current) {
+          matchesSectionRef.current.scrollIntoView({ behavior: 'smooth' });
+        }
+        showToast(`Found ${filteredProfiles.length} verified profiles matching your criteria!`, 'info');
+      };
+
+      const toggleLike = (id, name) => {
+        setLikedProfiles(prev => {
+          const newState = !prev[id];
+          const updated = { ...prev, [id]: newState };
+          try {
+            localStorage.setItem('matchly_favorites', JSON.stringify(updated));
+          } catch (e) {}
+
+          if (newState) {
+            showToast(`Added ${name} to your favorites! ❤️`, 'success');
+          } else {
+            showToast(`Removed ${name} from favorites.`, 'info');
+          }
+          return updated;
+        });
+      };
+
+      const toggleConnect = (id, name) => {
+        if (!currentUser) {
+          showToast('Please log in or sign up to send connection requests.', 'warning');
+          setAuthModal({ isOpen: true, mode: 'register' });
+          return;
+        }
+        if (pendingConnectIds[id]) return;
+
+        setPendingConnectIds(prev => ({ ...prev, [id]: true }));
+
+        sendInterestPromise(id, name)
+          .then(() => {
+            setConnectedProfiles(prev => {
+              const newState = !prev[id];
+              const updated = { ...prev, [id]: newState };
+              try {
+                localStorage.setItem('matchly_interests', JSON.stringify(updated));
+              } catch (e) {}
+
+              if (newState) {
+                showToast(`Interest request sent to ${name}! 💌`, 'success');
+              } else {
+                showToast(`Interest request to ${name} withdrawn.`, 'info');
+              }
+              return updated;
+            });
+          })
+          .catch(() => {
+            showToast('Could not update connection right now. Please try again.', 'warning');
+          })
+          .finally(() => {
+            setPendingConnectIds(prev => ({ ...prev, [id]: false }));
+          });
+      };
+
+      const handleRefreshMatches = () => {
+        setIsLoadingMatches(true);
+        setMatchesError('');
+        fetchFeaturedMatchesPromise(ALL_PROFILES.slice(0, 6), 450)
+          .then((matches) => {
+            setFeaturedMatches(matches);
+            showToast('Verified matches refreshed! ✨', 'info', 2200);
+          })
+          .catch((err) => {
+            setMatchesError(err && err.message ? err.message : 'Unable to refresh matches.');
+          })
+          .finally(() => {
+            setIsLoadingMatches(false);
+          });
+      };
+
+      const handleNewsletterSubmit = (e) => {
+        e.preventDefault();
+        if (!newsletterEmail || !newsletterEmail.includes('@')) {
+          showToast('Please enter a valid email address.', 'warning');
+          if (newsletterInputRef.current) {
+            newsletterInputRef.current.focus();
+          }
+          return;
+        }
+        setNewsletterSubmitted(true);
+        showToast('Subscribed to Matchly Dating Insights & Singles Mixers! 💌', 'success');
+      };
+
+      return (
+        <div className="react-homepage-wrapper">
+          
+          {/* Toast Notification Stack */}
+          <div className="react-toast-stack">
+            {toasts.map(t => (
+              <div key={t.id} className={`react-toast-item toast--${t.type}`}>
+                <span className="react-toast-icon">
+                  {t.type === 'success' ? '✅' : t.type === 'warning' ? '⚠️' : '💡'}
+                </span>
+                <span className="react-toast-msg">{t.message}</span>
+                <button onClick={() => dismissToast(t.id)} className="react-toast-dismiss">×</button>
+              </div>
+            ))}
+          </div>
+
+          {/* Dynamic Navigation Bar */}
+          <nav className="react-navbar">
+            <a href="homepage.html" className="navbar__brand">
+              <span className="navbar__brand-icon">💖</span><span className="navbar__brand-text">Match<span>ly</span></span>
+            </a>
+
+            <div className="navbar__toggle" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+              <span className="bar"></span>
+              <span className="bar"></span>
+              <span className="bar"></span>
+            </div>
+
+            <ul className={`navbar__menu ${mobileMenuOpen ? 'mobile-menu-active' : ''}`}>
+              <li><a href="homepage.html" className="navbar__link navbar__link--active" onClick={() => setMobileMenuOpen(false)}>Home</a></li>
+              <li className="nav-item-matches"><a href="search.html" className="navbar__link" onClick={handleFindMatchesClick}>Find Matches</a></li>
+              {currentUser && (
+                <li className="nav-item-messages">
+                  <a href="messages.html" className="navbar__link" onClick={() => setMobileMenuOpen(false)} style={{ position: 'relative' }}>
+                    Messages
+                    <span style={{ width: '8px', height: '8px', background: '#e91e63', borderRadius: '50%', display: 'inline-block', position: 'absolute', top: '0', right: '-8px' }}></span>
+                  </a>
+                </li>
+              )}
+              <li><a href="subscription.html" className="navbar__link" onClick={() => setMobileMenuOpen(false)}>Subscription</a></li>
+              <li><a href="about.html" className="navbar__link" onClick={() => setMobileMenuOpen(false)}>About Us</a></li>
+            </ul>
+
+            <div className="navbar__actions">
+              <button onClick={toggleTheme} className="theme-toggle-inline" title="Toggle Theme" aria-label="Toggle Theme">
+                {theme === 'dark' ? '☀️' : '🌙'}
+              </button>
+
+              {currentUser ? (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <a href="profile.html#view=me" className="navbar__user-pill" title="View My Profile" style={{ textDecoration: 'none', cursor: 'pointer' }}>
+                    <img src={currentUser.avatar} alt={currentUser.name} className="user-avatar-mini" />
+                    <div className="user-info-text">
+                      <span className="user-name-span">{currentUser.name}</span>
+                      <span className="user-status-span">✓ Verified</span>
+                    </div>
+                  </a>
+                  <button onClick={handleLogout} className="btn btn--outline" style={{ padding: '0.35rem 0.8rem', fontSize: '0.82rem' }}>
+                    Log Out
+                  </button>
+                </div>
+              ) : (
+                <div style={{ display: 'flex', gap: '8px' }}>
+                  <button 
+                    onClick={() => setAuthModal({ isOpen: true, mode: 'login' })}
+                    className="btn btn--outline" 
+                    style={{ padding: '0.5rem 1rem' }}
+                  >
+                    Log In
+                  </button>
+                  <button 
+                    onClick={() => setAuthModal({ isOpen: true, mode: 'register' })}
+                    className="btn btn--primary" 
+                    style={{ padding: '0.5rem 1.2rem' }}
+                  >
+                    Join Free
+                  </button>
+                </div>
+              )}
+            </div>
+          </nav>
+
+          {/* Hero Section with Live Filter Controls */}
+          <header className="react-hero">
+            <div className="react-hero__blob react-hero__blob--1"></div>
+            <div className="react-hero__blob react-hero__blob--2"></div>
+
+            <div className="react-hero__container">
+              <div className="react-hero__badge">
+                <span>✨ #1 Trusted Indian & Global Matchmaking Platform • 100% ID Verified</span>
+              </div>
+
+              <h1 className="react-hero__title">
+                Find the love of your life, <span className="gradient-text">authentically.</span>
+              </h1>
+
+              <p className="react-hero__subtitle">
+                Over 50,000+ verified professionals and singles have discovered genuine lifelong relationships on Matchly.
+                Your perfect life partner is just a click away.
+              </p>
+
+              {/* High-Converting Mobile-Friendly Hero CTA Actions */}
+              <div className="hero-cta-group">
+                <a href="search.html" className="btn btn--primary btn--large hero-cta-btn" onClick={handleFindMatchesClick}>
+                  <span>💖 Find Matches</span>
+                </a>
+                {!currentUser ? (
+                  <button 
+                    onClick={() => setAuthModal({ isOpen: true, mode: 'register' })} 
+                    className="btn btn--outline btn--large hero-cta-btn hero-cta-btn--secondary"
+                  >
+                    <span>✨ Join Free Today</span>
+                  </button>
+                ) : (
+                  <a href="messages.html" className="btn btn--outline btn--large hero-cta-btn hero-cta-btn--secondary">
+                    <span>💌 My Messages</span>
+                  </a>
+                )}
+              </div>
+
+              {/* Realtime Trust Metrics */}
+              <div className="hero-stats">
+                <div className="hero-stat-item">
+                  <div className="hero-stat-number">50,000+</div>
+                  <div className="hero-stat-label">Happy Couples</div>
+                </div>
+                <div className="hero-stat-item">
+                  <div className="hero-stat-number">100%</div>
+                  <div className="hero-stat-label">Manual ID Verification</div>
+                </div>
+                <div className="hero-stat-item">
+                  <div className="hero-stat-number">4.9 / 5.0</div>
+                  <div className="hero-stat-label">User Trust Rating</div>
+                </div>
+                <div className="hero-stat-item">
+                  <div className="hero-stat-number">256-Bit</div>
+                  <div className="hero-stat-label">Encrypted Privacy</div>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          {/* Daily Top Recommended Matches Section */}
+          <section ref={matchesSectionRef} className="top-matches-section">
+            <div className="container">
+              <div className="section-header-center">
+                <span className="section-badge">Featured Verified Profiles</span>
+                <h2>Handpicked Matches For You</h2>
+                <p>Discover genuine connections with verified singles handpicked for quality and compatibility.</p>
+              </div>
+
+              <div className="matches-toolbar">
+                <div className="matches-toolbar__status">
+                  <span className={`matches-toolbar__dot ${isLoadingMatches ? 'loading' : ''}`}></span>
+                  <span>
+                    {isLoadingMatches
+                      ? 'Syncing verified profiles...'
+                      : matchesError
+                        ? matchesError
+                        : `Showing ${featuredMatches.length} ID-verified handpicked profiles`}
+                  </span>
+                </div>
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className="btn btn--outline"
+                    style={{ padding: '0.45rem 1rem', fontSize: '0.85rem' }}
+                    onClick={handleRefreshMatches}
+                    disabled={isLoadingMatches}
+                  >
+                    {isLoadingMatches ? 'Refreshing...' : '↻ Refresh Matches'}
+                  </button>
+                </div>
+              </div>
+
+              {isLoadingMatches ? (
+                <div className="matches-skeleton-grid">
+                  {[1, 2, 3].map((item) => (
+                    <div key={item} className="match-skeleton-card">
+                      <div className="match-skeleton-img"></div>
+                      <div className="match-skeleton-line"></div>
+                      <div className="match-skeleton-line short"></div>
+                    </div>
+                  ))}
+                </div>
+              ) : matchesError ? (
+                <div style={{ textAlign: 'center', padding: '2.5rem', background: 'var(--bg-surface)', borderRadius: '18px', border: '1px solid var(--border-color)' }}>
+                  <p style={{ color: 'var(--text-muted)', marginBottom: '1rem' }}>{matchesError}</p>
+                  <button type="button" className="btn btn--primary" onClick={handleRefreshMatches}>
+                    Try Again
+                  </button>
+                </div>
+              ) : (
+              <div className="matches-grid">
+                {featuredMatches.map((profile) => {
+                  const isLiked = !!likedProfiles[profile.id];
+                  const isConnected = !!connectedProfiles[profile.id];
+                  const profileUrl = (window.Matchly && window.Matchly.getProfileUrl) ? window.Matchly.getProfileUrl(profile.id) : ('profile.html#id=' + profile.id);
+
+                  const openProfile = (e) => {
+                    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+                    if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+
+                    // Guard: Profiles must only open when user logs in or signs up
+                    if (!currentUser) {
+                      try {
+                        sessionStorage.setItem('matchly_redirect_after_auth', profileUrl);
+                        sessionStorage.setItem('matchly_last_viewed_profile', String(profile.id));
+                      } catch (err) {}
+                      setPendingRedirect(profileUrl);
+                      setAuthError('');
+                      setAuthModal({
+                        isOpen: true,
+                        mode: 'login',
+                        notice: `🔒 Please log in or sign up to view ${profile.name}'s full profile.`
+                      });
+                      return;
+                    }
+
+                    if (window.Matchly && window.Matchly.navigateToProfile) {
+                      window.Matchly.navigateToProfile(profile.id, e);
+                    } else {
+                      try {
+                        sessionStorage.setItem('matchly_last_viewed_profile', String(profile.id));
+                        localStorage.setItem('matchly_last_viewed_profile', String(profile.id));
+                      } catch (err) {}
+                      window.location.href = profileUrl;
+                    }
+                  };
+
+                  return (
+                    <div 
+                      className="match-card" 
+                      key={profile.id}
+                      onClick={(e) => {
+                        if (e.target.closest('button, a')) return;
+                        openProfile(e);
+                      }}
+                      style={{ cursor: 'pointer' }}
+                    >
+                      <div 
+                        className="match-card__image" 
+                        style={{ backgroundImage: `url('${profile.image}')`, cursor: 'pointer' }}
+                        onClick={(e) => {
+                          if (e.target.closest('button')) return;
+                          openProfile(e);
+                        }}
+                        title={`Click to view ${profile.name}'s profile`}
+                      >
+                        <div className="match-card__score">
+                          🔥 {profile.compatibility} Match
+                        </div>
+                        <div className="match-card__status">
+                          ✓ Verified Member
+                        </div>
+                        {profile.isOnline && (
+                          <div className="match-card__online">
+                            <span className="online-pulse"></span>
+                            <span>Online</span>
+                          </div>
+                        )}
+                        <button 
+                          className="match-card__quick-btn" 
+                          onClick={(e) => { 
+                            e.stopPropagation(); 
+                            if (!currentUser) {
+                              try {
+                                sessionStorage.setItem('matchly_redirect_after_auth', profileUrl);
+                                sessionStorage.setItem('matchly_last_viewed_profile', String(profile.id));
+                              } catch (err) {}
+                              setPendingRedirect(profileUrl);
+                              setAuthError('');
+                              setAuthModal({
+                                isOpen: true,
+                                mode: 'login',
+                                notice: `🔒 Please log in or sign up to view ${profile.name}'s profile.`
+                              });
+                              return;
+                            }
+                            setSelectedModalProfile(profile); 
+                          }}
+                          title="Quick Preview"
+                          aria-label="Quick Preview"
+                        >
+                          👁️ Quick View
+                        </button>
+                      </div>
+
+                      <div className="match-card__content">
+                        <div className="match-card__header">
+                          <h3 
+                            className="match-card__name" 
+                            onClick={openProfile}
+                            style={{ cursor: 'pointer' }}
+                            title={`View ${profile.name}'s profile`}
+                          >
+                            <a href={profileUrl} onClick={openProfile} style={{ textDecoration: 'none', color: 'inherit' }}>
+                              {profile.name}
+                            </a>{' '}
+                            <span className="verified-badge-mini" title="Verified Profile">✓</span>
+                          </h3>
+                          <span className="match-card__age">{profile.age} yrs</span>
+                        </div>
+
+                        <div className="match-card__profession">
+                          💼 {profile.profession}
+                        </div>
+
+                        <div className="match-card__location">
+                          📍 {profile.location} • {profile.community}
+                        </div>
+
+                        <p className="match-card__bio">
+                          {profile.bio}
+                        </p>
+
+                        <div className="match-card__tags">
+                          {profile.tags.map((tag, i) => (
+                            <span className="match-card__tag" key={i}>#{tag}</span>
+                          ))}
+                        </div>
+
+                        <div className="match-card__actions">
+                          <a 
+                            href={profileUrl}
+                            className="match-btn-view-profile"
+                            title={`View complete profile of ${profile.name}`}
+                            onClick={openProfile}
+                          >
+                            View Profile &rarr;
+                          </a>
+
+                          <button 
+                            className={`match-btn-connect ${isConnected ? 'connected' : ''}`}
+                            onClick={() => toggleConnect(profile.id, profile.name)}
+                            disabled={!!pendingConnectIds[profile.id]}
+                            title={isConnected ? "Interest Sent" : "Send Interest"}
+                          >
+                            {pendingConnectIds[profile.id] ? '⏳ Sending...' : (isConnected ? '✓ Sent' : '💌 Connect')}
+                          </button>
+
+                          <button 
+                            className={`match-btn-heart ${isLiked ? 'liked' : ''}`}
+                            onClick={() => toggleLike(profile.id, profile.name)}
+                            title={isLiked ? "Saved in Favorites" : "Add to Favorites"}
+                          >
+                            {isLiked ? '❤️' : '🤍'}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              )}
+
+              <div style={{ textAlign: 'center', marginTop: '3.5rem' }}>
+                <a href="search.html" className="btn btn--primary btn--large" onClick={handleFindMatchesClick}>
+                  Explore In Full Matches Catalog &rarr;
+                </a>
+              </div>
+            </div>
+          </section>
+
+          {/* Matchly Moments - Curated Image Array Gallery */}
+          {galleryImages.length > 0 && (
+            <section
+              className="moments-gallery-section"
+              onMouseEnter={() => setIsGalleryPaused(true)}
+              onMouseLeave={() => setIsGalleryPaused(false)}
+            >
+              <div className="container">
+                <div className="section-header-center">
+                  <span className="section-badge">Matchly Moments Gallery</span>
+                  <h2>Real Life Stories &amp; Member Events</h2>
+                  <p>Browse our curated photo array celebrating verified couples, city mixers, and authentic connections.</p>
+                </div>
+
+                <div className="gallery-spotlight">
+                  <div className="gallery-spotlight__media">
+                    <img
+                      src={galleryImages[activeGalleryIndex].src}
+                      alt={galleryImages[activeGalleryIndex].alt}
+                      className="gallery-spotlight__img"
+                    />
+                    <span className="gallery-spotlight__counter">
+                      {activeGalleryIndex + 1} / {galleryImages.length}
+                    </span>
+                  </div>
+
+                  <div className="gallery-spotlight__meta">
+                    <span className="section-badge" style={{ margin: 0 }}>
+                      {galleryImages[activeGalleryIndex].tag} • {galleryImages[activeGalleryIndex].location}
+                    </span>
+                    <h3>{galleryImages[activeGalleryIndex].title}</h3>
+                    <p>{galleryImages[activeGalleryIndex].description}</p>
+                    <div className="gallery-controls">
+                      <button
+                        type="button"
+                        className="btn btn--outline"
+                        onClick={() => setActiveGalleryIndex(prev => (prev === 0 ? galleryImages.length - 1 : prev - 1))}
+                      >
+                        &larr; Prev Photo
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn--primary"
+                        onClick={() => setActiveGalleryIndex(prev => (prev + 1) % galleryImages.length)}
+                      >
+                        Next Photo &rarr;
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="gallery-thumbs-grid">
+                  {galleryImages.map((img, idx) => (
+                    <button
+                      type="button"
+                      key={img.id}
+                      className={`gallery-thumb-card ${activeGalleryIndex === idx ? 'active' : ''}`}
+                      onClick={() => setActiveGalleryIndex(idx)}
+                      aria-label={`View ${img.title}`}
+                    >
+                      <img src={img.src} alt={img.alt} loading="lazy" />
+                      <span className="gallery-thumb-card__label">{img.title}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* Interactive Feature Deep Dive */}
+          <section className="features-interactive">
+            <div className="container">
+              <div className="section-header-center">
+                <span className="section-badge">The Matchly Standard</span>
+                <h2>Why Serious Singles Choose Matchly</h2>
+                <p>Designed from the ground up for high-trust, authentic life partnerships.</p>
+              </div>
+
+              <div className="feature-tabs">
+                {FEATURES_DATA.map((feat, idx) => (
+                  <button
+                    key={feat.id}
+                    className={`feature-tab-btn ${activeFeature === idx ? 'active' : ''}`}
+                    onClick={() => setActiveFeature(idx)}
+                  >
+                    <span>{feat.icon}</span>
+                    <span>{feat.title}</span>
+                  </button>
+                ))}
+              </div>
+
+              <div className="feature-detail-card">
+                <div>
+                  <div style={{ display: 'flex', gap: '8px', marginBottom: '0.8rem' }}>
+                    <span className="section-badge" style={{ margin: 0 }}>{FEATURES_DATA[activeFeature].badge}</span>
+                  </div>
+                  <h3 style={{ fontSize: '2rem', fontFamily: 'var(--font-heading)', marginBottom: '0.8rem' }}>
+                    {FEATURES_DATA[activeFeature].title}
+                  </h3>
+                  <p style={{ color: 'var(--text-muted)', lineHeight: '1.6', fontSize: '1rem', marginBottom: '1.5rem' }}>
+                    {FEATURES_DATA[activeFeature].desc}
+                  </p>
+                  <ul style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '2rem' }}>
+                    {FEATURES_DATA[activeFeature].points.map((pt, i) => (
+                      <li key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.92rem' }}>
+                        <span style={{ color: 'var(--success-color)', fontWeight: 800 }}>✓</span>
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <a href="register.html" className="btn btn--primary">
+                    Create Verified Account &rarr;
+                  </a>
+                </div>
+
+                <div 
+                  className="feature-detail-image"
+                  style={{ backgroundImage: `url('${FEATURES_DATA[activeFeature].img}')` }}
+                ></div>
+              </div>
+            </div>
+          </section>
+
+          {/* Celebrated Real Success Stories Carousel */}
+          <section className="stories-section">
+            <div className="container">
+              <div className="section-header-center">
+                <span className="section-badge">Real Marriages</span>
+                <h2>Love Stories Written on Matchly</h2>
+                <p>Over 50,000+ couples have celebrated their wedding day through Matchly introductions.</p>
+              </div>
+
+              <div 
+                className="story-carousel-container"
+                onMouseEnter={() => setCarouselPaused(true)}
+                onMouseLeave={() => setCarouselPaused(false)}
+              >
+                <button 
+                  className="story-arrow-btn prev"
+                  onClick={() => setStoryIndex(prev => (prev === 0 ? SUCCESS_STORIES.length - 1 : prev - 1))}
+                  aria-label="Previous story"
+                >
+                  ‹
+                </button>
+
+                <div className="story-card">
+                  <div 
+                    className="story-avatar" 
+                    style={{ backgroundImage: `url('${SUCCESS_STORIES[storyIndex].avatar}')` }}
+                  ></div>
+                  <div>
+                    <div style={{ display: 'flex', gap: '8px', marginBottom: '0.8rem' }}>
+                      <span className="section-badge" style={{ margin: 0 }}>📍 {SUCCESS_STORIES[storyIndex].city}</span>
+                      <span className="section-badge" style={{ margin: 0 }}>⚡ {SUCCESS_STORIES[storyIndex].daysToMatch}</span>
+                    </div>
+                    <blockquote className="story-quote">
+                      "{SUCCESS_STORIES[storyIndex].quote}"
+                    </blockquote>
+                    <div className="story-names">
+                      {SUCCESS_STORIES[storyIndex].names} {SUCCESS_STORIES[storyIndex].ring}
+                    </div>
+                    <div className="story-wedding">
+                      {SUCCESS_STORIES[storyIndex].wedding}
+                    </div>
+                  </div>
+                </div>
+
+                <button 
+                  className="story-arrow-btn next"
+                  onClick={() => setStoryIndex(prev => (prev + 1) % SUCCESS_STORIES.length)}
+                  aria-label="Next story"
+                >
+                  ›
+                </button>
+              </div>
+
+              <div className="story-nav-dots">
+                {SUCCESS_STORIES.map((_, i) => (
+                  <button
+                    key={i}
+                    className={`story-dot ${storyIndex === i ? 'active' : ''}`}
+                    onClick={() => setStoryIndex(i)}
+                  />
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Interactive FAQ Accordion */}
+          <section className="faq-section">
+            <div className="container">
+              <div className="section-header-center">
+                <span className="section-badge">Help & Insights</span>
+                <h2>Frequently Asked Questions</h2>
+                <p>Got questions about verification, safety protocols, or compatibility scoring? We've got answers.</p>
+              </div>
+
+              <div className="faq-container">
+                {FAQS.map((faq, idx) => {
+                  const isOpen = openFaq === idx;
+                  return (
+                    <div key={idx} className={`faq-item ${isOpen ? 'is-open' : ''}`}>
+                      <div className="faq-question" onClick={() => setOpenFaq(isOpen ? null : idx)}>
+                        <span>{faq.q}</span>
+                        <span className="faq-toggle-icon">{isOpen ? '−' : '+'}</span>
+                      </div>
+                      {isOpen && (
+                        <div className="faq-answer">
+                          {faq.a}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          {/* Call to Action Banner */}
+          <section className="react-cta-banner">
+            <h2>Your Forever Story Begins Today</h2>
+            <p>Join thousands of singles who have discovered meaningful companionship, love, and happiness.</p>
+            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <button 
+                onClick={() => setAuthModal({ isOpen: true, mode: 'register' })}
+                className="btn btn--large" 
+                style={{ background: 'white', color: 'var(--primary-color)' }}
+              >
+                Create Free Account
+              </button>
+              <a 
+                href="search.html" 
+                className="btn btn--large" 
+                style={{ border: '2px solid white', color: 'white', background: 'transparent' }}
+                onClick={handleFindMatchesClick}
+              >
+                Browse Verified Members
+              </a>
+            </div>
+          </section>
+
+          {/* Comprehensive Footer */}
+          <footer className="footer">
+            <div className="footer__content">
+              <div className="footer__column">
+                <a href="homepage.html" className="navbar__brand">
+                  <span className="navbar__brand-icon">💖</span><span className="navbar__brand-text">Match<span>ly</span></span>
+                </a>
+                <p style={{ marginTop: '1rem', color: 'var(--text-muted)', lineHeight: '1.6' }}>
+                  India & global premier matchmaking network. Connect with verified singles with utmost confidence, safety, and mutual trust.
+                </p>
+                <div style={{ display: 'flex', gap: '12px', marginTop: '1rem', fontSize: '1.3rem' }}>
+                  <span>🌐</span>
+                  <span>📱</span>
+                  <span>🔒</span>
+                  <span>💖</span>
+                </div>
+              </div>
+
+              <div className="footer__column">
+                <h3>Quick Navigation</h3>
+                <a href="homepage.html">Home</a>
+                <a href="search.html" onClick={handleFindMatchesClick}>Find Matches</a>
+                <a href="about.html">About Our Mission</a>
+                <a href="subscription.html">Membership Plans</a>
+              </div>
+
+              <div className="footer__column">
+                <h3>Member Support</h3>
+                <a href="contact.html">Contact Helpdesk</a>
+                <a href="privacy.html">Privacy Protection</a>
+                <a href="#" onClick={(e) => { e.preventDefault(); setAuthModal({ isOpen: true, mode: 'login' }); }}>Member Log In</a>
+                <a href="#" onClick={(e) => { e.preventDefault(); setAuthModal({ isOpen: true, mode: 'register' }); }}>New Registration</a>
+              </div>
+
+              <div className="footer__column">
+                <h3>Dating Insights & Mixers</h3>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '0.8rem' }}>
+                  Get weekly compatibility tips and invites to verified singles mixers in your city.
+                </p>
+                {newsletterSubmitted ? (
+                  <div style={{ background: '#e8f5e9', color: '#2e7d32', padding: '0.8rem', borderRadius: '10px', fontSize: '0.88rem', fontWeight: 600 }}>
+                    ✓ Thank you! You are subscribed to Matchly updates.
+                  </div>
+                ) : (
+                  <form onSubmit={handleNewsletterSubmit} style={{ display: 'flex', gap: '6px' }}>
+                    <input 
+                      ref={newsletterInputRef}
+                      type="email" 
+                      placeholder="Enter your email" 
+                      value={newsletterEmail}
+                      onChange={(e) => setNewsletterEmail(e.target.value)}
+                      style={{ padding: '0.65rem 0.8rem', borderRadius: '8px', border: '1px solid var(--border-color)', fontSize: '0.88rem', flex: 1, background: 'var(--bg-surface)', color: 'var(--text-main)', outline: 'none' }}
+                      required 
+                    />
+                    <button type="submit" className="btn btn--primary" style={{ padding: '0.65rem 1rem' }}>
+                      Join
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
+
+            <div className="footer__bottom">
+              <p>&copy; 2026 Matchly Inc. All rights reserved. • Frontend Engineering Group 13</p>
+            </div>
+          </footer>
+
+          {/* Quick Profile Bio Modal */}
+          {selectedModalProfile && (
+            <div className="modal-overlay" onClick={() => setSelectedModalProfile(null)}>
+              <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+                <button className="modal-close" onClick={() => setSelectedModalProfile(null)}>×</button>
+                <div className="profile-modal-grid">
+                  <div className="profile-modal-left">
+                    {(() => {
+                      const modalImages = getProfileImagesArray(selectedModalProfile);
+                      const currentPhoto = modalImages[modalPhotoIndex] || selectedModalProfile.image;
+                      return (
+                        <>
+                          <div 
+                            className="profile-modal-photo" 
+                            style={{ backgroundImage: `url('${currentPhoto}')` }}
+                          ></div>
+                          <div className="profile-modal-thumbs">
+                            {modalImages.map((imgSrc, imgIdx) => (
+                              <button
+                                key={imgIdx}
+                                type="button"
+                                className={`profile-modal-thumb ${modalPhotoIndex === imgIdx ? 'active' : ''}`}
+                                onClick={() => setModalPhotoIndex(imgIdx)}
+                                aria-label={`Photo ${imgIdx + 1} of ${selectedModalProfile.name}`}
+                              >
+                                <img src={imgSrc} alt={`${selectedModalProfile.name} photo ${imgIdx + 1}`} />
+                              </button>
+                            ))}
+                          </div>
+                        </>
+                      );
+                    })()}
+                    <button 
+                      onClick={() => toggleConnect(selectedModalProfile.id, selectedModalProfile.name)}
+                      disabled={!!pendingConnectIds[selectedModalProfile.id]}
+                      className={`btn btn--primary btn--large ${connectedProfiles[selectedModalProfile.id] ? 'connected' : ''}`}
+                      style={{ width: '100%', marginBottom: '8px' }}
+                    >
+                      {pendingConnectIds[selectedModalProfile.id]
+                        ? '⏳ Sending...'
+                        : (connectedProfiles[selectedModalProfile.id] ? '✓ Interest Sent' : '💌 Connect Now')}
+                    </button>
+                    <button 
+                      onClick={() => toggleLike(selectedModalProfile.id, selectedModalProfile.name)}
+                      className="btn btn--outline"
+                      style={{ width: '100%' }}
+                    >
+                      {likedProfiles[selectedModalProfile.id] ? '❤️ Favorited' : '🤍 Add to Favorites'}
+                    </button>
+                    <a 
+                      href={(window.Matchly && window.Matchly.getProfileUrl) ? window.Matchly.getProfileUrl(selectedModalProfile.id) : ("profile.html#id=" + selectedModalProfile.id)}
+                      className="btn btn--primary"
+                      style={{ width: '100%', marginTop: '10px', display: 'block', textAlign: 'center', textDecoration: 'none', padding: '0.8rem 1rem', borderRadius: '12px', fontWeight: 700 }}
+                      onClick={(e) => {
+                        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+                        if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+                        const target = (window.Matchly && window.Matchly.getProfileUrl) ? window.Matchly.getProfileUrl(selectedModalProfile.id) : ("profile.html#id=" + selectedModalProfile.id);
+                        if (!currentUser) {
+                          try {
+                            sessionStorage.setItem('matchly_redirect_after_auth', target);
+                            sessionStorage.setItem('matchly_last_viewed_profile', String(selectedModalProfile.id));
+                          } catch (err) {}
+                          setPendingRedirect(target);
+                          setSelectedModalProfile(null);
+                          setAuthError('');
+                          setAuthModal({
+                            isOpen: true,
+                            mode: 'login',
+                            notice: `🔒 Please log in or sign up to view ${selectedModalProfile.name}'s full profile.`
+                          });
+                          return;
+                        }
+                        if (window.Matchly && window.Matchly.navigateToProfile) {
+                          window.Matchly.navigateToProfile(selectedModalProfile.id, e);
+                        } else {
+                          try {
+                            sessionStorage.setItem('matchly_last_viewed_profile', String(selectedModalProfile.id));
+                            localStorage.setItem('matchly_last_viewed_profile', String(selectedModalProfile.id));
+                          } catch (err) {}
+                          window.location.href = target;
+                        }
+                      }}
+                    >
+                      👤 View Full Profile Page &rarr;
+                    </a>
+                  </div>
+
+                  <div className="profile-modal-right">
+                    <h2>{selectedModalProfile.name}</h2>
+                    <p className="profile-modal-sub">
+                      {selectedModalProfile.age} Yrs • {selectedModalProfile.height} • {selectedModalProfile.location}
+                    </p>
+
+                    <div className="profile-modal-sec">
+                      <h4>About Me</h4>
+                      <p style={{ color: 'var(--text-main)', lineHeight: '1.6', fontSize: '0.95rem' }}>
+                        {selectedModalProfile.bio}
+                      </p>
+                    </div>
+
+                    <div className="profile-modal-sec">
+                      <h4>Career & Education</h4>
+                      <div className="profile-specs-grid">
+                        <div className="specs-item">
+                          <span className="specs-label">Profession</span>
+                          <span className="specs-val">{selectedModalProfile.profession}</span>
+                        </div>
+                        <div className="specs-item">
+                          <span className="specs-label">Company</span>
+                          <span className="specs-val">{selectedModalProfile.company}</span>
+                        </div>
+                        <div className="specs-item">
+                          <span className="specs-label">Education</span>
+                          <span className="specs-val">{selectedModalProfile.education}</span>
+                        </div>
+                        <div className="specs-item">
+                          <span className="specs-label">Community</span>
+                          <span className="specs-val">{selectedModalProfile.religion.toUpperCase()} ({selectedModalProfile.community})</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="profile-modal-sec">
+                      <h4>Partner Expectations</h4>
+                      <p style={{ color: 'var(--text-main)', lineHeight: '1.6', fontSize: '0.92rem' }}>
+                        {selectedModalProfile.partnerPreference}
+                      </p>
+                    </div>
+
+                    <div className="profile-modal-sec">
+                      <h4>Interests</h4>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                        {selectedModalProfile.tags.map((t, idx) => (
+                          <span key={idx} className="match-card__tag" style={{ fontSize: '0.82rem', padding: '4px 10px' }}>
+                            #{t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div style={{ marginTop: '1.5rem', textAlign: 'center' }}>
+                      <a 
+                        href={(window.Matchly && window.Matchly.getProfileUrl) ? window.Matchly.getProfileUrl(selectedModalProfile.id) : ("profile.html#id=" + selectedModalProfile.id)}
+                        className="btn btn--primary"
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '0.75rem 1.75rem', borderRadius: '30px', textDecoration: 'none', fontWeight: 600 }}
+                        onClick={(e) => {
+                          if (e && typeof e.preventDefault === 'function') e.preventDefault();
+                          if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+                          const target = (window.Matchly && window.Matchly.getProfileUrl) ? window.Matchly.getProfileUrl(selectedModalProfile.id) : ("profile.html#id=" + selectedModalProfile.id);
+                          if (!currentUser) {
+                            try {
+                              sessionStorage.setItem('matchly_redirect_after_auth', target);
+                              sessionStorage.setItem('matchly_last_viewed_profile', String(selectedModalProfile.id));
+                            } catch (err) {}
+                            setPendingRedirect(target);
+                            setSelectedModalProfile(null);
+                            setAuthError('');
+                            setAuthModal({
+                              isOpen: true,
+                              mode: 'login',
+                              notice: `🔒 Please log in or sign up to view ${selectedModalProfile.name}'s full profile.`
+                            });
+                            return;
+                          }
+                          if (window.Matchly && window.Matchly.navigateToProfile) {
+                            window.Matchly.navigateToProfile(selectedModalProfile.id, e);
+                          } else {
+                            try {
+                              sessionStorage.setItem('matchly_last_viewed_profile', String(selectedModalProfile.id));
+                              localStorage.setItem('matchly_last_viewed_profile', String(selectedModalProfile.id));
+                            } catch (err) {}
+                            window.location.href = target;
+                          }
+                        }}
+                      >
+                        👤 View Full Profile Page →
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* In-Page Auth Modal (Login / Sign Up) */}
+          {authModal.isOpen && (
+            <div className="modal-overlay" onClick={() => setAuthModal({ isOpen: false, mode: 'login', notice: '' })}>
+              <div className="modal-card" style={{ maxWidth: '440px', padding: '2.4rem' }} onClick={(e) => e.stopPropagation()}>
+                <button className="modal-close" onClick={() => setAuthModal({ isOpen: false, mode: 'login', notice: '' })}>×</button>
+
+                {/* Notice Banner when triggered by protected action (e.g. View Profile or Find Matches) */}
+                {authModal.notice && (
+                  <div style={{
+                    background: 'rgba(233, 30, 99, 0.08)',
+                    border: '1px solid rgba(233, 30, 99, 0.25)',
+                    borderRadius: '10px',
+                    padding: '0.75rem 1rem',
+                    marginBottom: '1.2rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    fontSize: '0.88rem',
+                    color: 'var(--primary-color)',
+                    fontWeight: 600,
+                    textAlign: 'left'
+                  }}>
+                    <span style={{ fontSize: '1.25rem' }}>🔒</span>
+                    <span>{authModal.notice}</span>
+                  </div>
+                )}
+
+                <div style={{ textAlign: 'center', marginBottom: '1.2rem' }}>
+                  <span style={{ fontSize: '2.5rem' }}>💖</span>
+                  <h3 style={{ fontSize: '1.5rem', margin: '0.5rem 0' }}>
+                    {authModal.mode === 'login' ? 'Welcome Back to Matchly' : 'Join Matchly for Free'}
+                  </h3>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+                    {authModal.mode === 'login' ? 'Log in to connect with verified singles' : 'Find your forever partner with 100% ID verification'}
+                  </p>
+                </div>
+
+                {/* Tab Switcher: Log In / Sign Up */}
+                <div style={{
+                  display: 'flex',
+                  background: 'var(--bg-page)',
+                  borderRadius: '12px',
+                  padding: '4px',
+                  marginBottom: '1.2rem',
+                  border: '1px solid var(--border-color)'
+                }}>
+                  <button
+                    type="button"
+                    onClick={() => { setAuthError(''); setAuthModal(prev => ({ ...prev, mode: 'login' })); }}
+                    style={{
+                      flex: 1,
+                      padding: '0.65rem',
+                      border: 'none',
+                      borderRadius: '9px',
+                      fontWeight: 700,
+                      fontSize: '0.92rem',
+                      cursor: 'pointer',
+                      background: authModal.mode === 'login' ? 'var(--primary-color)' : 'transparent',
+                      color: authModal.mode === 'login' ? '#ffffff' : 'var(--text-muted)',
+                      transition: 'all 0.2s ease'
+                    }}
+                  >
+                    🔐 Log In
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setAuthError(''); setAuthModal(prev => ({ ...prev, mode: 'register' })); }}
+                    style={{
+                      flex: 1,
+                      padding: '0.65rem',
+                      border: 'none',
+                      borderRadius: '9px',
+                      fontWeight: 700,
+                      fontSize: '0.92rem',
+                      cursor: 'pointer',
+                      background: authModal.mode === 'register' ? 'var(--primary-color)' : 'transparent',
+                      color: authModal.mode === 'register' ? '#ffffff' : 'var(--text-muted)',
+                      transition: 'all 0.2s ease'
+                    }}
+                  >
+                    ✨ Sign Up Free
+                  </button>
+                </div>
+
+                {/* 1-Click Demo Autofill Box */}
+                {authModal.mode === 'login' && (
+                  <div style={{
+                    background: 'rgba(233, 30, 99, 0.05)',
+                    border: '1px dashed rgba(233, 30, 99, 0.35)',
+                    borderRadius: '10px',
+                    padding: '0.65rem 0.9rem',
+                    marginBottom: '1.1rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '8px'
+                  }}>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                      <strong style={{ color: 'var(--text-main)', display: 'block' }}>⚡ Quick Demo Login:</strong>
+                      <span>rakshit@example.com</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAuthEmail('rakshit@example.com');
+                        setAuthPass('Password@2026');
+                        setAuthError('');
+                        showToast('Demo credentials autofilled! Click Log In below 💕', 'info', 2000);
+                      }}
+                      style={{
+                        padding: '0.4rem 0.8rem',
+                        fontSize: '0.8rem',
+                        fontWeight: 700,
+                        borderRadius: '8px',
+                        border: '1px solid var(--primary-color)',
+                        background: 'white',
+                        color: 'var(--primary-color)',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      Fill Demo
+                    </button>
+                  </div>
+                )}
+
+                {authError && (
+                  <div style={{ background: '#ffebee', color: '#c62828', padding: '0.65rem 0.9rem', borderRadius: '8px', fontSize: '0.85rem', marginBottom: '1rem' }}>
+                    {authError}
+                  </div>
+                )}
+
+                <form onSubmit={handleAuthSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                  {authModal.mode === 'register' && (
+                    <>
+                      <div>
+                        <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.3rem' }}>Full Name</label>
+                        <input 
+                          type="text" 
+                          placeholder="e.g. Priya Sharma" 
+                          value={authName} 
+                          onChange={(e) => setAuthName(e.target.value)} 
+                          style={{ width: '100%', padding: '0.7rem 0.9rem', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-page)', color: 'var(--text-main)', outline: 'none' }} 
+                          required 
+                        />
+                      </div>
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                        <div>
+                          <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.3rem' }}>Gender</label>
+                          <select 
+                            value={authGender} 
+                            onChange={(e) => setAuthGender(e.target.value)}
+                            style={{ width: '100%', padding: '0.7rem 0.9rem', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-page)', color: 'var(--text-main)', outline: 'none' }}
+                          >
+                            <option value="female">Woman</option>
+                            <option value="male">Man</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.3rem' }}>City</label>
+                          <input 
+                            type="text" 
+                            placeholder="e.g. Delhi" 
+                            value={authCity} 
+                            onChange={(e) => setAuthCity(e.target.value)} 
+                            style={{ width: '100%', padding: '0.7rem 0.9rem', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-page)', color: 'var(--text-main)', outline: 'none' }} 
+                          />
+                        </div>
+                      </div>
+                    </>
+                  )}
+
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.3rem' }}>Email Address</label>
+                    <input 
+                      ref={authEmailInputRef}
+                      type="email" 
+                      placeholder="you@example.com" 
+                      value={authEmail} 
+                      onChange={(e) => setAuthEmail(e.target.value)} 
+                      style={{ width: '100%', padding: '0.7rem 0.9rem', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-page)', color: 'var(--text-main)', outline: 'none' }} 
+                      required 
+                    />
+                  </div>
+
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.3rem' }}>
+                      {authModal.mode === 'register' ? 'Create Strong Password' : 'Password'}
+                    </label>
+                    <input 
+                      type="password" 
+                      placeholder={authModal.mode === 'register' ? 'Min. 8 chars, 1 uppercase, 1 lowercase, 1 special char' : '••••••••'} 
+                      value={authPass} 
+                      onChange={(e) => setAuthPass(e.target.value)} 
+                      style={{ width: '100%', padding: '0.7rem 0.9rem', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-page)', color: 'var(--text-main)', outline: 'none' }} 
+                      required 
+                    />
+                    {authModal.mode === 'login' && (
+                      <div style={{ textAlign: 'right', marginTop: '0.35rem' }}>
+                        <a href="forgot-password.html" style={{ fontSize: '0.82rem', color: 'var(--primary-color)', fontWeight: 600, textDecoration: 'none' }}>
+                          Forgot Password?
+                        </a>
+                      </div>
+                    )}
+                    {authModal.mode === 'register' && (
+                      <div style={{
+                        marginTop: '8px',
+                        padding: '10px 12px',
+                        background: 'var(--bg-soft)',
+                        border: '1px solid var(--border-color)',
+                        borderRadius: '8px',
+                        fontSize: '0.78rem'
+                      }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', fontWeight: 600, color: 'var(--text-main)' }}>
+                          <span>Password Conditions:</span>
+                          <span style={{
+                            color: (authPass.length >= 8 && /[a-z]/.test(authPass) && /[A-Z]/.test(authPass) && /[^A-Za-z0-9\s]/.test(authPass)) ? '#10b981' : '#e91e63'
+                          }}>
+                            {[
+                              authPass.length >= 8,
+                              /[a-z]/.test(authPass),
+                              /[A-Z]/.test(authPass),
+                              /[^A-Za-z0-9\s]/.test(authPass)
+                            ].filter(Boolean).length} / 4 Met
+                          </span>
+                        </div>
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '4px' }}>
+                          <div style={{ color: authPass.length >= 8 ? '#10b981' : 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                            <span style={{ fontWeight: 'bold' }}>{authPass.length >= 8 ? '✓' : '○'}</span>
+                            <span>At least 8 characters long</span>
+                          </div>
+                          <div style={{ color: /[a-z]/.test(authPass) ? '#10b981' : 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                            <span style={{ fontWeight: 'bold' }}>{/[a-z]/.test(authPass) ? '✓' : '○'}</span>
+                            <span>At least 1 lowercase letter (a-z)</span>
+                          </div>
+                          <div style={{ color: /[A-Z]/.test(authPass) ? '#10b981' : 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                            <span style={{ fontWeight: 'bold' }}>{/[A-Z]/.test(authPass) ? '✓' : '○'}</span>
+                            <span>At least 1 uppercase letter (A-Z)</span>
+                          </div>
+                          <div style={{ color: /[^A-Za-z0-9\s]/.test(authPass) ? '#10b981' : 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                            <span style={{ fontWeight: 'bold' }}>{/[^A-Za-z0-9\s]/.test(authPass) ? '✓' : '○'}</span>
+                            <span>At least 1 special character (!@#$%^&*)</span>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <button type="submit" className="btn btn--primary" style={{ width: '100%', padding: '0.75rem', marginTop: '0.5rem' }}>
+                    {authModal.mode === 'login' ? 'Log In to Matchly' : 'Complete Free Registration'}
+                  </button>
+                </form>
+
+                <div style={{ textAlign: 'center', marginTop: '1.2rem', fontSize: '0.88rem', color: 'var(--text-muted)' }}>
+                  {authModal.mode === 'login' ? (
+                    <p>
+                      New to Matchly?{' '}
+                      <button 
+                        type="button"
+                        onClick={() => { setAuthError(''); setAuthModal(prev => ({ ...prev, mode: 'register' })); }}
+                        style={{ background: 'none', border: 'none', color: 'var(--primary-color)', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline' }}
+                      >
+                        Create free account
+                      </button>
+                    </p>
+                  ) : (
+                    <p>
+                      Already have an account?{' '}
+                      <button 
+                        type="button"
+                        onClick={() => { setAuthError(''); setAuthModal(prev => ({ ...prev, mode: 'login' })); }}
+                        style={{ background: 'none', border: 'none', color: 'var(--primary-color)', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline' }}
+                      >
+                        Log in here
+                      </button>
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+        </div>
+      );
+    }
+
+    // Mount React App into Root Container
+    const root = ReactDOM.createRoot(document.getElementById('react-root'));
+    root.render(<App />);
+  </script>
+
+  <!-- Universal Scripts -->
+  <script src="js/profiles.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
